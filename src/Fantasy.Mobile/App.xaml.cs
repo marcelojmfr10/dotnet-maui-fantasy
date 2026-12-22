@@ -1,14 +1,62 @@
-﻿namespace Fantasy.Mobile;
+using Fantasy.Mobile.Core.Auth;
+using Fantasy.Mobile.Core.Resources;
+using Fantasy.Mobile.Core.Services;
+using Fantasy.Mobile.Pages;
+
+namespace Fantasy.Mobile;
 
 public partial class App : Application
 {
-	public App()
-	{
-		InitializeComponent();
-	}
+    private readonly Session _session;
+    private readonly IDialogService _dialogs;
+    private Window? _window;
 
-	protected override Window CreateWindow(IActivationState? activationState)
-	{
-		return new Window(new AppShell());
-	}
+    public App(Session session, IDialogService dialogs)
+    {
+        InitializeComponent();
+        _session = session;
+        _dialogs = dialogs;
+        _session.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(ShowCurrentShell);
+        _session.Expired += (_, _) => MainThread.BeginInvokeOnMainThread(async () =>
+            await _dialogs.AlertAsync(Localizer.Get("Login"), Localizer.Get("SessionExpired")));
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        // Android puede recrear la ventana con el proceso vivo: la sesión ya está cargada.
+        _window = new Window(_session.IsAuthenticated ? new AppShell() : new LoadingPage());
+        if (!_session.IsAuthenticated)
+        {
+            _ = RestoreSessionAsync();
+        }
+
+        return _window;
+    }
+
+    private async Task RestoreSessionAsync()
+    {
+        await _session.RestoreAsync();
+        ShowCurrentShell();
+    }
+
+    // Un Shell nuevo en cada cambio de sesión: así no quedan pantallas con datos del usuario anterior.
+    private void ShowCurrentShell()
+    {
+        if (_window is null)
+        {
+            return;
+        }
+
+        if (_session.IsAuthenticated)
+        {
+            if (_window.Page is not AppShell)
+            {
+                _window.Page = new AppShell();
+            }
+        }
+        else if (_window.Page is not AuthShell)
+        {
+            _window.Page = new AuthShell();
+        }
+    }
 }

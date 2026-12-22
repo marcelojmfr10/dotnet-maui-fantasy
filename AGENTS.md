@@ -21,3 +21,6 @@ dotnet build src/Fantasy.Mobile -t:Run    # requiere un emulador abierto
 - Peticiones: siempre con `IApiClient`. Los fallos vuelven en `ApiResult.Error` con el texto ya traducido; no capturar excepciones de red en los ViewModels.
 - El token solo lo lee y escribe `Session`. Los claims sirven para la interfaz; los permisos los decide el API.
 - El API guarda las fechas en UTC y las envía sin zona horaria.
+- Login y app son dos Shell distintos (`AuthShell`, `AppShell`). `App` cambia de uno a otro al escuchar `Session.Changed`; los ViewModels no navegan al entrar o salir.
+- Los ViewModels heredan de `ViewModelBase` y envuelven sus acciones en `RunAsync`. Las validaciones están en `InputRules`; las de contraseña copian las de Identity en el backend.
+- Página nueva: ruta en `Routes`, ViewModel en `AddFantasyCore`, página y `Routing.RegisterRoute` en `MauiProgram`.
