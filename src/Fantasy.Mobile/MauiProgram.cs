@@ -4,6 +4,7 @@ using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.Services;
 using Fantasy.Mobile.Pages.Auth;
 using Fantasy.Mobile.Pages.Groups;
+using Fantasy.Mobile.Pages.Predictions;
 using Fantasy.Mobile.Services;
 using Microsoft.Extensions.Logging;
 
@@ -50,6 +51,11 @@ public static class MauiProgram
         AddPage<GroupFormPage>(Routes.GroupForm);
         AddPage<GroupMembersPage>(Routes.GroupMembers);
         AddPage<JoinGroupPage>(Routes.JoinGroup);
+        AddPage<PredictionsPage>(Routes.Predictions);
+        AddPage<PredictionFormPage>(Routes.PredictionForm);
+        AddPage<MatchPredictionsPage>(Routes.MatchPredictions);
+        AddPage<PositionsPage>(Routes.Positions);
+        AddPage<BalancePage>(Routes.Balance);
 
         return builder.Build();
 

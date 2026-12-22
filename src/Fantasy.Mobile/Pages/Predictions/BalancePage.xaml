@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:controls="clr-namespace:Fantasy.Mobile.Controls"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Predictions;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Predictions.BalancePage"
+               x:DataType="vm:BalanceViewModel"
+               Title="{Binding User.FullName}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <Label Margin="16,12,16,0" Text="{l:Translate PredictionsBalance}" HorizontalTextAlignment="Center" Style="{StaticResource DataLabel}" />
+        <SearchBar Grid.Row="1" Placeholder="{l:Translate Search}" Text="{Binding Filter}" SearchCommand="{Binding RefreshCommand}" />
+        <Label Grid.Row="2" Margin="16,4" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+        <RefreshView Grid.Row="3" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Items}" RemainingItemsThreshold="5" RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BalanceItem">
+                        <VerticalStackLayout Padding="16,12" Spacing="8">
+                            <Label Text="{Binding DateText}" HorizontalTextAlignment="Center" Style="{StaticResource DataLabel}" />
+                            <controls:MatchScoreView Match="{Binding Prediction.Match}" Score="{Binding RealScoreText}" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding PredictedText}" />
+                                <Label Grid.Column="1" Text="{Binding PointsText}" Style="{StaticResource ItemTitle}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        <Label Grid.Row="3" Margin="32" Text="{Binding EmptyText}" IsVisible="{Binding IsEmpty}" InputTransparent="True" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+        <ActivityIndicator Grid.Row="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+
+</pages:AppPage>

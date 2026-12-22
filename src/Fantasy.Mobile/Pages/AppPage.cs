@@ -16,4 +16,10 @@ public abstract class AppPage : ContentPage, IQueryAttributable
         base.OnAppearing();
         await ViewModel.OnAppearingAsync();
     }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        ViewModel.OnDisappearing();
+    }
 }
