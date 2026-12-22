@@ -4,12 +4,12 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
-    xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+    xmlns:groups="clr-namespace:Fantasy.Mobile.Pages.Groups"
     xmlns:auth="clr-namespace:Fantasy.Mobile.Pages.Auth"
     FlyoutBehavior="Disabled">
 
     <TabBar>
-        <ShellContent Title="{l:Translate Home}" Icon="tab_home.png" ContentTemplate="{DataTemplate pages:HomePage}" Route="home" />
+        <ShellContent Title="{l:Translate Groups}" Icon="tab_groups.png" ContentTemplate="{DataTemplate groups:GroupsPage}" Route="groups" />
         <ShellContent Title="{l:Translate Profile}" Icon="tab_profile.png" ContentTemplate="{DataTemplate auth:ProfilePage}" Route="profile" />
     </TabBar>
 

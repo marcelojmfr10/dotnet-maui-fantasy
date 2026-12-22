@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:models="clr-namespace:Fantasy.Mobile.Core.Models;assembly=Fantasy.Mobile.Core"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Groups;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Groups.GroupsPage"
+               x:DataType="vm:GroupsViewModel"
+               Title="{l:Translate MyGroups}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{l:Translate Join}" Command="{Binding JoinCommand}" />
+        <ToolbarItem Text="{l:Translate New}" Command="{Binding CreateCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <SearchBar Placeholder="{l:Translate Search}" Text="{Binding Filter}" SearchCommand="{Binding RefreshCommand}" />
+        <Label Grid.Row="1" Margin="16,4" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Items}" RemainingItemsThreshold="5" RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Group">
+                        <Grid Padding="16,10" ColumnDefinitions="56,*" ColumnSpacing="12">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:GroupsViewModel}}, x:DataType=vm:GroupsViewModel}"
+                                                      CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <Border Style="{StaticResource Avatar}">
+                                <Image Source="{Binding Image, Converter={StaticResource Image}}" Aspect="AspectFill" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" />
+                                <Label Text="{Binding Tournament.Name}" />
+                                <Label Text="{l:Translate GroupInactive}" IsVisible="{Binding IsActive, Converter={StaticResource Not}}" Style="{StaticResource ErrorLabel}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        <Label Grid.Row="2" Margin="32" Text="{Binding EmptyText}" IsVisible="{Binding IsEmpty}" InputTransparent="True" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+
+</pages:AppPage>

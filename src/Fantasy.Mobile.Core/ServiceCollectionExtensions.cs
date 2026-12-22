@@ -1,13 +1,14 @@
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.ViewModels.Auth;
+using Fantasy.Mobile.Core.ViewModels.Groups;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Fantasy.Mobile.Core;
 
 public static class ServiceCollectionExtensions
 {
-    /// <summary>Registra Core. La app debe registrar además <see cref="ITokenStore"/> y los servicios de navegación y diálogos.</summary>
+    /// <summary>Registra Core. La app debe registrar además <see cref="ITokenStore"/> y los servicios de plataforma de <c>Services</c>.</summary>
     public static IServiceCollection AddFantasyCore(this IServiceCollection services, ApiSettings settings)
     {
         services.AddSingleton(settings);
@@ -27,6 +28,11 @@ public static class ServiceCollectionExtensions
         services.AddTransient<RecoverPasswordViewModel>();
         services.AddTransient<ResendConfirmationViewModel>();
         services.AddTransient<ProfileViewModel>();
+        services.AddTransient<GroupsViewModel>();
+        services.AddTransient<GroupDetailsViewModel>();
+        services.AddTransient<GroupFormViewModel>();
+        services.AddTransient<GroupMembersViewModel>();
+        services.AddTransient<JoinGroupViewModel>();
 
         return services;
     }

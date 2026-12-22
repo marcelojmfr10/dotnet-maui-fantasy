@@ -4,14 +4,35 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="AlreadyInGroup" xml:space="preserve">
+    <value>You are already in this group.</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
+  </data>
+  <data name="ChooseImage" xml:space="preserve">
+    <value>Choose image</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
   </data>
   <data name="ConfirmEmail" xml:space="preserve">
     <value>Email confirmation</value>
   </data>
   <data name="Country" xml:space="preserve">
     <value>Country</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
   </data>
   <data name="ERR001" xml:space="preserve">
     <value>Record not found</value>
@@ -70,6 +91,12 @@
   <data name="ERR019" xml:space="preserve">
     <value>You are not active in this group.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="EditGroup" xml:space="preserve">
+    <value>Edit group</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>Email</value>
   </data>
@@ -88,8 +115,41 @@
   <data name="ForgottenYourPassword" xml:space="preserve">
     <value>Have you forgotten your password?</value>
   </data>
-  <data name="Home" xml:space="preserve">
-    <value>Home</value>
+  <data name="GroupInactive" xml:space="preserve">
+    <value>This group is inactive.</value>
+  </data>
+  <data name="GroupReady" xml:space="preserve">
+    <value>The group {0} is ready. Its code is {1}. Share it so others can join.</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="ImageLoadError" xml:space="preserve">
+    <value>The image could not be loaded. Try another one.</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="InvalidGroupCode" xml:space="preserve">
+    <value>The code must have 6 letters or numbers.</value>
+  </data>
+  <data name="InvitationText" xml:space="preserve">
+    <value>Join my group {0} on Fantasy with the code {1}: {2}</value>
+  </data>
+  <data name="IsActive" xml:space="preserve">
+    <value>Is Active?</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="JoinGroup" xml:space="preserve">
+    <value>Join Group</value>
+  </data>
+  <data name="JoinHint" xml:space="preserve">
+    <value>Enter the 6-character code or paste the invitation link.</value>
+  </data>
+  <data name="JoinedGroup" xml:space="preserve">
+    <value>You joined the group. You can make predictions once its administrator activates you.</value>
   </data>
   <data name="LastName" xml:space="preserve">
     <value>Lastname</value>
@@ -106,8 +166,32 @@
   <data name="MaxLength" xml:space="preserve">
     <value>The field {0} cannot be longer than {1} characters</value>
   </data>
+  <data name="Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="MyGroups" xml:space="preserve">
+    <value>My Groups</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
   <data name="NetworkError" xml:space="preserve">
     <value>Could not connect to the server. Check your connection and try again.</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="NewGroup" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="NoGroups" xml:space="preserve">
+    <value>You are not in any group yet. Create one or join with a code.</value>
+  </data>
+  <data name="NoRecords" xml:space="preserve">
+    <value>No records to show</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>No results for this search.</value>
   </data>
   <data name="NotUserYet" xml:space="preserve">
     <value>Don't have an account? Sign up</value>
@@ -145,6 +229,9 @@
   <data name="Register" xml:space="preserve">
     <value>Create account</value>
   </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>Remarks</value>
+  </data>
   <data name="RequiredField" xml:space="preserve">
     <value>The field {0} is required</value>
   </data>
@@ -160,6 +247,12 @@
   <data name="Retry" xml:space="preserve">
     <value>Retry</value>
   </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search...</value>
+  </data>
   <data name="Send" xml:space="preserve">
     <value>Send</value>
   </data>
@@ -169,11 +262,14 @@
   <data name="SessionExpired" xml:space="preserve">
     <value>Your session has expired. Log in again.</value>
   </data>
-  <data name="Subtitle" xml:space="preserve">
-    <value>Soccer predictions app</value>
+  <data name="ShareInvitation" xml:space="preserve">
+    <value>Share invitation</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Fantasy</value>
+  </data>
+  <data name="Tournament" xml:space="preserve">
+    <value>Tournament</value>
   </data>
   <data name="UnexpectedError" xml:space="preserve">
     <value>Something went wrong. Try again later.</value>

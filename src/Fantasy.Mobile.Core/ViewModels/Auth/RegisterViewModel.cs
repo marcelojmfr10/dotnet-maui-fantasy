@@ -43,6 +43,8 @@ public sealed partial class RegisterViewModel(IApiClient api, INavigationService
 
     public bool CanRetryCountries => CountriesFailed && Countries.Count == 0;
 
+    public override Task OnAppearingAsync() => LoadCountriesAsync();
+
     [RelayCommand]
     private Task LoadCountriesAsync() => Countries.Count > 0 ? Task.CompletedTask : RunAsync(async () =>
     {

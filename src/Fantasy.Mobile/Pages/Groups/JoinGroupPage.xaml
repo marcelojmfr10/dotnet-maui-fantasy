@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:models="clr-namespace:Fantasy.Mobile.Core.Models;assembly=Fantasy.Mobile.Core"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Groups;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Groups.JoinGroupPage"
+               x:DataType="vm:JoinGroupViewModel"
+               Title="{l:Translate JoinGroup}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Label Text="{l:Translate JoinHint}" />
+            <Label Text="{l:Translate Code}" Style="{StaticResource FieldLabel}" />
+            <Entry Text="{Binding Code}" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" ReturnType="Done" ReturnCommand="{Binding JoinCommand}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="{l:Translate Join}" Command="{Binding JoinCommand}" IsEnabled="{Binding IsNotBusy}" Margin="0,12,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</pages:AppPage>

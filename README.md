@@ -42,6 +42,15 @@ Las URL están en `src/Fantasy.Mobile.Core/Api/ApiSettings.cs`. El HTTP sin cifr
 
 Desde la app se puede registrar, iniciar y cerrar sesión, reenviar la confirmación y pedir la recuperación de contraseña. Los enlaces de los correos se abren en la web.
 
+## Grupos
+
+- **Mis grupos:** lista con búsqueda y carga por páginas de 20.
+- **Crear y editar:** solo edita quien administra el grupo. La imagen se reduce a 800 px y se envía en JPG.
+- **Unirse:** con el código de 6 caracteres o pegando el enlace de invitación. La persona queda inactiva hasta que se la active en **Miembros**.
+- **Compartir:** envía el código y el enlace de la web. En Debug el enlace apunta a `https://localhost:7036/`.
+
+Para ver en el emulador las imágenes guardadas en Azurite: `adb reverse tcp:10000 tcp:10000`.
+
 ## Pruebas
 
 ```bash

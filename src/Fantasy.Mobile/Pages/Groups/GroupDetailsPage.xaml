@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:models="clr-namespace:Fantasy.Mobile.Core.Models;assembly=Fantasy.Mobile.Core"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Groups;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Groups.GroupDetailsPage"
+               x:DataType="vm:GroupDetailsViewModel"
+               Title="{Binding Group.Name}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="{l:Translate Retry}" Command="{Binding LoadCommand}" IsVisible="{Binding HasError}" Style="{StaticResource LinkButton}" />
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding HasGroup}">
+                <Border WidthRequest="112" HeightRequest="112" Style="{StaticResource Avatar}">
+                    <Image Source="{Binding Group.Image, Converter={StaticResource Image}}" Aspect="AspectFill" />
+                </Border>
+                <Label Text="{l:Translate GroupInactive}" IsVisible="{Binding IsInactive}" HorizontalTextAlignment="Center" Style="{StaticResource ErrorLabel}" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="8">
+                    <Label Text="{l:Translate Tournament}" Style="{StaticResource DataLabel}" />
+                    <Label Grid.Column="1" Text="{Binding Group.Tournament.Name}" />
+                    <Label Grid.Row="1" Text="{l:Translate Admin}" Style="{StaticResource DataLabel}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding Group.Admin.FullName}" />
+                    <Label Grid.Row="2" Text="{l:Translate Members}" Style="{StaticResource DataLabel}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Group.MembersCount}" />
+                    <Label Grid.Row="3" Text="{l:Translate Code}" Style="{StaticResource DataLabel}" />
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding Group.Code}" Style="{StaticResource ItemTitle}" />
+                </Grid>
+                <Label Text="{Binding Group.Remarks}" />
+                <Button Text="{l:Translate ShareInvitation}" Command="{Binding ShareCommand}" IsVisible="{Binding CanShare}" />
+                <Button Text="{l:Translate Members}" Command="{Binding MembersCommand}" IsVisible="{Binding CanManageMembers}" Style="{StaticResource LinkButton}" />
+                <Button Text="{l:Translate Edit}" Command="{Binding EditCommand}" IsVisible="{Binding CanManage}" Style="{StaticResource LinkButton}" />
+            </VerticalStackLayout>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding HasGroup, Converter={StaticResource Not}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</pages:AppPage>
