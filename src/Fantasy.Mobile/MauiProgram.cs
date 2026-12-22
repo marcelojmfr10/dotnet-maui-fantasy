@@ -49,6 +49,8 @@ public static class MauiProgram
         AddPage<RegisterPage>(Routes.Register);
         AddPage<RecoverPasswordPage>(Routes.RecoverPassword);
         AddPage<ResendConfirmationPage>(Routes.ResendConfirmation);
+        AddPage<EditProfilePage>(Routes.EditProfile);
+        AddPage<ChangePasswordPage>(Routes.ChangePassword);
         AddPage<GroupDetailsPage>(Routes.GroupDetails);
         AddPage<GroupFormPage>(Routes.GroupForm);
         AddPage<GroupMembersPage>(Routes.GroupMembers);

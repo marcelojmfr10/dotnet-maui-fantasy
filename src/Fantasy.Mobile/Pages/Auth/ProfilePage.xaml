@@ -8,10 +8,17 @@
              x:DataType="vm:ProfileViewModel"
              Title="{l:Translate Profile}">
 
-    <VerticalStackLayout Padding="24" Spacing="8">
-        <Label Text="{Binding FullName}" Style="{StaticResource SubHeadline}" SemanticProperties.HeadingLevel="Level1" />
-        <Label Text="{Binding Email}" HorizontalTextAlignment="Center" />
-        <Button Text="{l:Translate Logout}" Command="{Binding LogoutCommand}" Margin="0,24,0,0" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="8">
+            <Border WidthRequest="112" HeightRequest="112" Style="{StaticResource Avatar}">
+                <Image Source="{Binding Photo, Converter={StaticResource Image}}" Aspect="AspectFill" />
+            </Border>
+            <Label Text="{Binding FullName}" Style="{StaticResource SubHeadline}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="{Binding Email}" HorizontalTextAlignment="Center" />
+            <Button Text="{l:Translate EditProfile}" Command="{Binding EditCommand}" Margin="0,24,0,0" />
+            <Button Text="{l:Translate ChangePassword}" Command="{Binding ChangePasswordCommand}" />
+            <Button Text="{l:Translate Logout}" Command="{Binding LogoutCommand}" Style="{StaticResource LinkButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
 
 </pages:AppPage>
