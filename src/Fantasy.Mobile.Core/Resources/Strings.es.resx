@@ -88,9 +88,6 @@
   <data name="ForgottenYourPassword" xml:space="preserve">
     <value>¿Has olvidado tu contraseña?</value>
   </data>
-  <data name="Hello" xml:space="preserve">
-    <value>Hola</value>
-  </data>
   <data name="Home" xml:space="preserve">
     <value>Inicio</value>
   </data>

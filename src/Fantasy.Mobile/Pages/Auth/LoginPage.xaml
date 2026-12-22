@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+             xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Auth;assembly=Fantasy.Mobile.Core"
+             x:Class="Fantasy.Mobile.Pages.Auth.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" VerticalOptions="Center">
+            <Image Source="ball.png" HeightRequest="96" />
+            <Label Text="{l:Translate Title}" Style="{StaticResource Headline}" SemanticProperties.HeadingLevel="Level1" />
+
+            <Label Text="{l:Translate Email}" Style="{StaticResource FieldLabel}" />
+            <Entry AutomationId="Email" Text="{Binding Email}" Keyboard="Email" IsTextPredictionEnabled="False" ReturnType="Next" />
+            <Label Text="{l:Translate Password}" Style="{StaticResource FieldLabel}" />
+            <Entry AutomationId="Password" Text="{Binding Password}" IsPassword="True" ReturnType="Done" ReturnCommand="{Binding LoginCommand}" />
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="{l:Translate ResendAccountActivationEmail}" Command="{Binding ResendConfirmationCommand}" IsVisible="{Binding CanResend}" Style="{StaticResource LinkButton}" />
+
+            <Button AutomationId="Login" Text="{l:Translate Login}" Command="{Binding LoginCommand}" IsEnabled="{Binding IsNotBusy}" Margin="0,12,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="{l:Translate ForgottenYourPassword}" Command="{Binding RecoverPasswordCommand}" Style="{StaticResource LinkButton}" />
+            <Button Text="{l:Translate NotUserYet}" Command="{Binding RegisterCommand}" Style="{StaticResource LinkButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

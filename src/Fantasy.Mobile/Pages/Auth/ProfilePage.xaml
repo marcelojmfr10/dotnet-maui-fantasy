@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+             xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Auth;assembly=Fantasy.Mobile.Core"
+             x:Class="Fantasy.Mobile.Pages.Auth.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Title="{l:Translate Profile}">
+
+    <VerticalStackLayout Padding="24" Spacing="8">
+        <Label Text="{Binding FullName}" Style="{StaticResource SubHeadline}" SemanticProperties.HeadingLevel="Level1" />
+        <Label Text="{Binding Email}" HorizontalTextAlignment="Center" />
+        <Button Text="{l:Translate Logout}" Command="{Binding LogoutCommand}" Margin="0,24,0,0" />
+    </VerticalStackLayout>
+
+</ContentPage>
