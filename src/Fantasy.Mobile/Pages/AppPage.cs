@@ -14,12 +14,12 @@ public abstract class AppPage : ContentPage, IQueryAttributable
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await ViewModel.OnAppearingAsync();
+        await ViewModel.AppearAsync();
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-        ViewModel.OnDisappearing();
+        ViewModel.Disappear();
     }
 }
