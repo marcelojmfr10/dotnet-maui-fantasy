@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:controls="clr-namespace:Fantasy.Mobile.Controls"
+               xmlns:models="clr-namespace:Fantasy.Mobile.Core.Models;assembly=Fantasy.Mobile.Core"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Matches;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Matches.TournamentsPage"
+               x:DataType="vm:TournamentsViewModel"
+               Title="{l:Translate Matches}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Label Margin="16,4" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing}" Command="{Binding LoadCommand}">
+            <CollectionView ItemsSource="{Binding Tournaments}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Tournament">
+                        <Grid Padding="16,10" ColumnDefinitions="48,*" ColumnSpacing="12">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:TournamentsViewModel}}, x:DataType=vm:TournamentsViewModel}"
+                                                      CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <Border Style="{StaticResource Avatar}">
+                                <Image Source="{Binding Image, Converter={StaticResource Image}}" Aspect="AspectFit" />
+                            </Border>
+                            <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" Style="{StaticResource ItemTitle}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        <Label Grid.Row="1" Margin="32" Text="{l:Translate NoTournaments}" IsVisible="{Binding IsEmpty}" InputTransparent="True" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+    </Grid>
+
+</pages:AppPage>

@@ -5,11 +5,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
     xmlns:groups="clr-namespace:Fantasy.Mobile.Pages.Groups"
+    xmlns:matches="clr-namespace:Fantasy.Mobile.Pages.Matches"
     xmlns:auth="clr-namespace:Fantasy.Mobile.Pages.Auth"
     FlyoutBehavior="Disabled">
 
-    <TabBar>
+    <TabBar x:Name="Tabs">
         <ShellContent Title="{l:Translate Groups}" Icon="tab_groups.png" ContentTemplate="{DataTemplate groups:GroupsPage}" Route="groups" />
+        <Tab x:Name="MatchesTab" Title="{l:Translate Matches}" Icon="tab_matches.png">
+            <ShellContent ContentTemplate="{DataTemplate matches:TournamentsPage}" Route="matches" />
+        </Tab>
         <ShellContent Title="{l:Translate Profile}" Icon="tab_profile.png" ContentTemplate="{DataTemplate auth:ProfilePage}" Route="profile" />
     </TabBar>
 

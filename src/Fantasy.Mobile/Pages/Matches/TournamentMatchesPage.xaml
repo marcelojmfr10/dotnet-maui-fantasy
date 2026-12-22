@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:controls="clr-namespace:Fantasy.Mobile.Controls"
+               xmlns:models="clr-namespace:Fantasy.Mobile.Core.Models;assembly=Fantasy.Mobile.Core"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Matches;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Matches.TournamentMatchesPage"
+               x:DataType="vm:TournamentMatchesViewModel"
+               Title="{Binding Tournament.Name}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <SearchBar Placeholder="{l:Translate Search}" Text="{Binding Filter}" SearchCommand="{Binding RefreshCommand}" />
+        <Label Grid.Row="1" Margin="16,4" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Items}" RemainingItemsThreshold="5" RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MatchItem">
+                        <VerticalStackLayout Padding="16,12" Spacing="8">
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:TournamentMatchesViewModel}}, x:DataType=vm:TournamentMatchesViewModel}"
+                                                      CommandParameter="{Binding .}" />
+                            </VerticalStackLayout.GestureRecognizers>
+                            <Label Text="{Binding DateText}" HorizontalTextAlignment="Center" Style="{StaticResource DataLabel}" />
+                            <controls:MatchScoreView Match="{Binding Match}" Score="{Binding ScoreText}" />
+                            <Label Text="{Binding ActionText}" HorizontalTextAlignment="Center" Style="{StaticResource ActionLabel}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Match.HasResult}" Value="True">
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        <Label Grid.Row="2" Margin="32" Text="{Binding EmptyText}" IsVisible="{Binding IsEmpty}" InputTransparent="True" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+
+</pages:AppPage>

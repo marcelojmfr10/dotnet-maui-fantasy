@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+             xmlns:controls="clr-namespace:Fantasy.Mobile.Controls"
+             x:Class="Fantasy.Mobile.Controls.ScoreEditorView"
+             x:Name="Root">
+
+    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="8" BindingContext="{x:Reference Root}" x:DataType="controls:ScoreEditorView">
+        <VerticalStackLayout Grid.Column="0" Spacing="8">
+            <Image Source="{Binding Match.Local.Image, Converter={StaticResource Image}}" HeightRequest="64" WidthRequest="96" Aspect="AspectFit" />
+            <Label Text="{Binding Match.Local.Name}" HorizontalTextAlignment="Center" Style="{StaticResource ItemTitle}" />
+        </VerticalStackLayout>
+        <Entry Grid.Row="1" Grid.Column="0" Text="{Binding GoalsLocal}" IsEnabled="{Binding CanEdit}" Keyboard="Numeric" MaxLength="2" FontSize="28" WidthRequest="80" HorizontalTextAlignment="Center" SemanticProperties.Description="{l:Translate GoalsLocal}" />
+        <VerticalStackLayout Grid.Column="1" Spacing="8">
+            <Image Source="{Binding Match.Visitor.Image, Converter={StaticResource Image}}" HeightRequest="64" WidthRequest="96" Aspect="AspectFit" />
+            <Label Text="{Binding Match.Visitor.Name}" HorizontalTextAlignment="Center" Style="{StaticResource ItemTitle}" />
+        </VerticalStackLayout>
+        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding GoalsVisitor}" IsEnabled="{Binding CanEdit}" Keyboard="Numeric" MaxLength="2" FontSize="28" WidthRequest="80" HorizontalTextAlignment="Center" SemanticProperties.Description="{l:Translate GoalsVisitor}" />
+    </Grid>
+
+</ContentView>

@@ -4,6 +4,7 @@ using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.Services;
 using Fantasy.Mobile.Pages.Auth;
 using Fantasy.Mobile.Pages.Groups;
+using Fantasy.Mobile.Pages.Matches;
 using Fantasy.Mobile.Pages.Predictions;
 using Fantasy.Mobile.Services;
 using Microsoft.Extensions.Logging;
@@ -42,6 +43,7 @@ public static class MauiProgram
         // Pestañas y login: las crea el Shell.
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<GroupsPage>();
+        builder.Services.AddTransient<TournamentsPage>();
         builder.Services.AddTransient<ProfilePage>();
 
         AddPage<RegisterPage>(Routes.Register);
@@ -56,6 +58,8 @@ public static class MauiProgram
         AddPage<MatchPredictionsPage>(Routes.MatchPredictions);
         AddPage<PositionsPage>(Routes.Positions);
         AddPage<BalancePage>(Routes.Balance);
+        AddPage<TournamentMatchesPage>(Routes.TournamentMatches);
+        AddPage<CloseMatchPage>(Routes.CloseMatch);
 
         return builder.Build();
 
