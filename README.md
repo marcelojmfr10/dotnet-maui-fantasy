@@ -57,6 +57,10 @@ Para ver en el emulador las imágenes guardadas en Azurite: `adb reverse tcp:100
 - **Ver predicciones:** con el partido bloqueado se ven los marcadores de todo el grupo.
 - **Posiciones:** suma de puntos; los empatados comparten puesto. Al pulsar una persona se ve su resumen.
 
+## Cerrar partidos
+
+Los administradores ven la pestaña **Partidos**: torneo activo, partido y resultado. Al confirmar, el API cierra el partido y asigna los puntos. La app no permite corregir un resultado ya cargado. El resto de la administración sigue en la web.
+
 ## Tiempo real
 
 La app se conecta por SignalR a `/hubs/fantasy` mientras está abierta y con sesión. Se actualizan solos los grupos, los miembros, las predicciones, las posiciones y el formulario de pronóstico. En segundo plano se desconecta; al volver, o tras perder la red, se conecta de nuevo y recarga lo que se ve.
