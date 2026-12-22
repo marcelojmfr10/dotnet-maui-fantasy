@@ -16,7 +16,20 @@ public static class Routes
     public const string GroupForm = "group-form";
     public const string GroupMembers = "group-members";
     public const string JoinGroup = "join-group";
+    public const string Predictions = "predictions";
+    public const string PredictionForm = "prediction-form";
+    public const string MatchPredictions = "match-predictions";
+    public const string Positions = "positions";
+    public const string Balance = "balance";
 
     /// <summary>Parámetro con el Id del grupo, para las páginas de grupos.</summary>
     public const string GroupId = "groupId";
+
+    public const string PredictionId = "predictionId";
+
+    /// <summary>Parámetro con el partido completo (<c>Match</c>).</summary>
+    public const string Match = "match";
+
+    /// <summary>Parámetro con la persona (<c>User</c>).</summary>
+    public const string User = "user";
 }

@@ -43,6 +43,14 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
 
     protected abstract TItem ToItem(TModel model);
 
+    /// <summary>Trabajo previo a pedir la primera página.</summary>
+    protected virtual Task BeforeRefreshAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    /// <summary>Se añadieron o reemplazaron elementos.</summary>
+    protected virtual void OnItemsChanged()
+    {
+    }
+
     /// <summary>Vuelve a cargar desde la primera página. Una carga anterior en curso se descarta.</summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
     public async Task RefreshAsync()
@@ -53,6 +61,7 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
         IsBusy = Items.Count == 0 && !IsRefreshing;
         try
         {
+            await BeforeRefreshAsync(loading.Token);
             var page = await LoadPageAsync(1, loading.Token);
             if (page is null)
             {
@@ -136,5 +145,6 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
         _hasMore = page.Count == PageSize;
         EmptyText = Localizer.Get(string.IsNullOrWhiteSpace(Filter) ? EmptyKey : "NoResults");
         IsEmpty = Items.Count == 0;
+        OnItemsChanged();
     }
 }

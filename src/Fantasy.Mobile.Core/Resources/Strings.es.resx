@@ -115,6 +115,18 @@
   <data name="ForgottenYourPassword" xml:space="preserve">
     <value>¿Has olvidado tu contraseña?</value>
   </data>
+  <data name="GoalsLocal" xml:space="preserve">
+    <value>Goles del local</value>
+  </data>
+  <data name="GoalsLocalError" xml:space="preserve">
+    <value>Debes ingresar un valor mayor o igual a cero en goles del local</value>
+  </data>
+  <data name="GoalsVisitor" xml:space="preserve">
+    <value>Goles del visitante</value>
+  </data>
+  <data name="GoalsVisitorError" xml:space="preserve">
+    <value>Debes ingresar un valor mayor o igual a cero en goles del visitante</value>
+  </data>
   <data name="GroupInactive" xml:space="preserve">
     <value>Este grupo está inactivo.</value>
   </data>
@@ -187,6 +199,12 @@
   <data name="NoGroups" xml:space="preserve">
     <value>Aún no perteneces a ningún grupo. Crea uno o únete con un código.</value>
   </data>
+  <data name="NoPositions" xml:space="preserve">
+    <value>Aún no hay puntos: se asignan al cerrar un partido.</value>
+  </data>
+  <data name="NoPredictions" xml:space="preserve">
+    <value>Este torneo aún no tiene partidos.</value>
+  </data>
   <data name="NoRecords" xml:space="preserve">
     <value>No hay registros para mostrar</value>
   </data>
@@ -217,8 +235,32 @@
   <data name="PhoneNumber" xml:space="preserve">
     <value>Número de teléfono</value>
   </data>
+  <data name="Points" xml:space="preserve">
+    <value>Puntos</value>
+  </data>
+  <data name="Positions" xml:space="preserve">
+    <value>Posiciones</value>
+  </data>
+  <data name="PredictedScore" xml:space="preserve">
+    <value>Marcador predecido</value>
+  </data>
+  <data name="Prediction" xml:space="preserve">
+    <value>Predicción</value>
+  </data>
+  <data name="PredictionLocked" xml:space="preserve">
+    <value>Partido bloqueado: el pronóstico ya no se puede editar.</value>
+  </data>
+  <data name="Predictions" xml:space="preserve">
+    <value>Predicciones</value>
+  </data>
+  <data name="PredictionsBalance" xml:space="preserve">
+    <value>Resumen de Predicciones</value>
+  </data>
   <data name="Profile" xml:space="preserve">
     <value>Perfil</value>
+  </data>
+  <data name="RealScore" xml:space="preserve">
+    <value>Marcador real</value>
   </data>
   <data name="RecoverPasswordHint" xml:space="preserve">
     <value>Te enviaremos un correo con un enlace para elegir una nueva contraseña.</value>
@@ -279,5 +321,8 @@
   </data>
   <data name="ValidEmail" xml:space="preserve">
     <value>Debes ingresar un correo válido</value>
+  </data>
+  <data name="WatchPredictions" xml:space="preserve">
+    <value>Ver predicciones</value>
   </data>
 </root>

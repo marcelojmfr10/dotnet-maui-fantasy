@@ -2,6 +2,7 @@ using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.ViewModels.Auth;
 using Fantasy.Mobile.Core.ViewModels.Groups;
+using Fantasy.Mobile.Core.ViewModels.Predictions;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Fantasy.Mobile.Core;
@@ -33,6 +34,11 @@ public static class ServiceCollectionExtensions
         services.AddTransient<GroupFormViewModel>();
         services.AddTransient<GroupMembersViewModel>();
         services.AddTransient<JoinGroupViewModel>();
+        services.AddTransient<PredictionsViewModel>();
+        services.AddTransient<PredictionFormViewModel>();
+        services.AddTransient<MatchPredictionsViewModel>();
+        services.AddTransient<PositionsViewModel>();
+        services.AddTransient<BalanceViewModel>();
 
         return services;
     }
