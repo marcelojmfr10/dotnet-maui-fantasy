@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ERR001" xml:space="preserve">
+    <value>Registro no encontrado</value>
+  </data>
+  <data name="ERR002" xml:space="preserve">
+    <value>No se puede borrar, porque tiene registros relacionados</value>
+  </data>
+  <data name="ERR003" xml:space="preserve">
+    <value>Ya existe el registro que estás intentando crear</value>
+  </data>
+  <data name="ERR004" xml:space="preserve">
+    <value>El código del país no es válido</value>
+  </data>
+  <data name="ERR005" xml:space="preserve">
+    <value>El código del equipo no es válido</value>
+  </data>
+  <data name="ERR006" xml:space="preserve">
+    <value>Email o contraseña incorrectos</value>
+  </data>
+  <data name="ERR007" xml:space="preserve">
+    <value>Ha superado el máximo número de intentos, su cuenta está bloqueada, intente de nuevo en 5 minutos</value>
+  </data>
+  <data name="ERR008" xml:space="preserve">
+    <value>El usuario no ha sido habilitado, debes seguir las instrucciones del correo enviado para poder habilitar el usuario</value>
+  </data>
+  <data name="ERR009" xml:space="preserve">
+    <value>El código del torneo no es válido</value>
+  </data>
+  <data name="ERR010" xml:space="preserve">
+    <value>El código del equipo local no es válido</value>
+  </data>
+  <data name="ERR011" xml:space="preserve">
+    <value>El código del equipo visitante no es válido</value>
+  </data>
+  <data name="ERR012" xml:space="preserve">
+    <value>El código del partido no es válido</value>
+  </data>
+  <data name="ERR013" xml:space="preserve">
+    <value>El código del usuario no es válido</value>
+  </data>
+  <data name="ERR014" xml:space="preserve">
+    <value>El código del grupo no es válido</value>
+  </data>
+  <data name="ERR015" xml:space="preserve">
+    <value>El código de usuario grupo no es válido</value>
+  </data>
+  <data name="ERR016" xml:space="preserve">
+    <value>El código de la predicción no es válido</value>
+  </data>
+  <data name="ERR017" xml:space="preserve">
+    <value>El código del grupo no es válido</value>
+  </data>
+  <data name="ERR018" xml:space="preserve">
+    <value>Este partido ya no admite predicciones</value>
+  </data>
+  <data name="ERR019" xml:space="preserve">
+    <value>No estás activo en este grupo.</value>
+  </data>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>El correo que ingresaste ya existe</value>
+  </data>
+  <data name="Forbidden" xml:space="preserve">
+    <value>No tienes permiso para hacer esta operación.</value>
+  </data>
+  <data name="NetworkError" xml:space="preserve">
+    <value>No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.</value>
+  </data>
+  <data name="SessionExpired" xml:space="preserve">
+    <value>Tu sesión ha caducado. Vuelve a iniciar sesión.</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Ha ocurrido un error inesperado. Inténtalo más tarde.</value>
+  </data>
+</root>

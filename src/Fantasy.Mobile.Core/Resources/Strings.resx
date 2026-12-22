@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ERR001" xml:space="preserve">
+    <value>Record not found</value>
+  </data>
+  <data name="ERR002" xml:space="preserve">
+    <value>Cannot be deleted becasue it has related records</value>
+  </data>
+  <data name="ERR003" xml:space="preserve">
+    <value>The record you are trying to create already exists</value>
+  </data>
+  <data name="ERR004" xml:space="preserve">
+    <value>The country Id is not valid</value>
+  </data>
+  <data name="ERR005" xml:space="preserve">
+    <value>The team Id is not valid</value>
+  </data>
+  <data name="ERR006" xml:space="preserve">
+    <value>Incorrect email or password</value>
+  </data>
+  <data name="ERR007" xml:space="preserve">
+    <value>You have exceeded the maximum number of attempts, your account is blocked, please try again in 5 minutes</value>
+  </data>
+  <data name="ERR008" xml:space="preserve">
+    <value>The user has not been enabled, you must follow the instructions in the email sent to enable the user</value>
+  </data>
+  <data name="ERR009" xml:space="preserve">
+    <value>The tournament Id is not valid</value>
+  </data>
+  <data name="ERR010" xml:space="preserve">
+    <value>The local Id is not valid</value>
+  </data>
+  <data name="ERR011" xml:space="preserve">
+    <value>The visitor Id is not valid</value>
+  </data>
+  <data name="ERR012" xml:space="preserve">
+    <value>The match Id is not valid</value>
+  </data>
+  <data name="ERR013" xml:space="preserve">
+    <value>The user Id is not valid</value>
+  </data>
+  <data name="ERR014" xml:space="preserve">
+    <value>The group Id is not valid</value>
+  </data>
+  <data name="ERR015" xml:space="preserve">
+    <value>The user group Id is not valid</value>
+  </data>
+  <data name="ERR016" xml:space="preserve">
+    <value>The prediction Id is not valid</value>
+  </data>
+  <data name="ERR017" xml:space="preserve">
+    <value>The group code is not valid</value>
+  </data>
+  <data name="ERR018" xml:space="preserve">
+    <value>This match is no longer open to predictions</value>
+  </data>
+  <data name="ERR019" xml:space="preserve">
+    <value>You are not active in this group.</value>
+  </data>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>The email you enter already exists</value>
+  </data>
+  <data name="Forbidden" xml:space="preserve">
+    <value>You do not have permission to do this.</value>
+  </data>
+  <data name="NetworkError" xml:space="preserve">
+    <value>Could not connect to the server. Check your connection and try again.</value>
+  </data>
+  <data name="SessionExpired" xml:space="preserve">
+    <value>Your session has expired. Log in again.</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Something went wrong. Try again later.</value>
+  </data>
+</root>
