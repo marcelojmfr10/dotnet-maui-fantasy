@@ -30,3 +30,6 @@ dotnet build src/Fantasy.Mobile -t:Run    # requiere un emulador abierto
 - Bloqueo de partidos: siempre con `LockTimer` (10 minutos, igual que el API). Detenerlo en `OnDisappearing`.
 - La hora se lee de `TimeProvider`, no de `DateTime.Now`; en las pruebas se usa `FakeTimeProvider`.
 - Marcadores: control `Controls/MatchScoreView` y textos con `Score`.
+- Tiempo real: el ViewModel redefine `Listen()` con `IRealtimeService.Listen`; `ViewModelBase` lo activa al mostrarse la página y lo libera al ocultarse. Los avisos solo traen Ids: volver a pedir los datos.
+- Tratar siempre `RealtimeKind.Reconnected` como «pudo cambiar todo».
+- Para actualizar una lista ya visible, `ReloadAsync` (conserva la posición); `RefreshAsync` vuelve al principio.
