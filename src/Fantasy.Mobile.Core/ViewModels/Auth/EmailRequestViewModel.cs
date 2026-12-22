@@ -18,6 +18,14 @@ public abstract partial class EmailRequestViewModel(IApiClient api, INavigationS
 
     public string Hint => Localizer.Get(hintKey);
 
+    public override void Receive(IDictionary<string, object> parameters)
+    {
+        if (parameters.TryGetValue(nameof(Email), out var email))
+        {
+            Email = (string)email;
+        }
+    }
+
     [RelayCommand]
     private Task SendAsync() => RunAsync(async () =>
     {

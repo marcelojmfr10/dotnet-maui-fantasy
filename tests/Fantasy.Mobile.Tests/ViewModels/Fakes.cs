@@ -27,6 +27,24 @@ public sealed class FakeNavigation : INavigationService
     }
 }
 
+public sealed class FakeShare : IShareService
+{
+    public List<string> Shared { get; } = [];
+
+    public Task ShareTextAsync(string title, string text)
+    {
+        Shared.Add(text);
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class FakePhotoPicker : IPhotoPicker
+{
+    public Func<byte[]?> Pick { get; set; } = () => null;
+
+    public Task<byte[]?> PickAsync() => Task.FromResult(Pick());
+}
+
 public sealed class FakeDialogs : IDialogService
 {
     public bool Answer { get; set; }

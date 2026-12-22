@@ -12,6 +12,14 @@ public abstract partial class ViewModelBase : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasError))]
     private string? _errorMessage;
 
+    /// <summary>La página recibió parámetros de navegación.</summary>
+    public virtual void Receive(IDictionary<string, object> parameters)
+    {
+    }
+
+    /// <summary>La página se muestra; también al volver de otra o de otra app.</summary>
+    public virtual Task OnAppearingAsync() => Task.CompletedTask;
+
     public bool IsNotBusy => !IsBusy;
 
     public bool HasError => ErrorMessage is not null;
