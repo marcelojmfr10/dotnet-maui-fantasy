@@ -12,18 +12,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="16">
             <Label Text="{Binding DateText}" HorizontalTextAlignment="Center" Style="{StaticResource DataLabel}" />
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="8" IsVisible="{Binding HasPrediction}">
-                <VerticalStackLayout Grid.Column="0" Spacing="8">
-                    <Image Source="{Binding Prediction.Match.Local.Image, Converter={StaticResource Image}}" HeightRequest="64" WidthRequest="96" Aspect="AspectFit" />
-                    <Label Text="{Binding Prediction.Match.Local.Name}" HorizontalTextAlignment="Center" Style="{StaticResource ItemTitle}" />
-                </VerticalStackLayout>
-                <Entry Grid.Row="1" Grid.Column="0" Text="{Binding GoalsLocal}" IsEnabled="{Binding CanEdit}" Keyboard="Numeric" MaxLength="2" FontSize="28" WidthRequest="80" HorizontalTextAlignment="Center" SemanticProperties.Description="{l:Translate GoalsLocal}" />
-                <VerticalStackLayout Grid.Column="1" Spacing="8">
-                    <Image Source="{Binding Prediction.Match.Visitor.Image, Converter={StaticResource Image}}" HeightRequest="64" WidthRequest="96" Aspect="AspectFit" />
-                    <Label Text="{Binding Prediction.Match.Visitor.Name}" HorizontalTextAlignment="Center" Style="{StaticResource ItemTitle}" />
-                </VerticalStackLayout>
-                <Entry Grid.Row="1" Grid.Column="1" Text="{Binding GoalsVisitor}" IsEnabled="{Binding CanEdit}" Keyboard="Numeric" MaxLength="2" FontSize="28" WidthRequest="80" HorizontalTextAlignment="Center" SemanticProperties.Description="{l:Translate GoalsVisitor}" />
-            </Grid>
+            <controls:ScoreEditorView Match="{Binding Prediction.Match}" GoalsLocal="{Binding GoalsLocal}" GoalsVisitor="{Binding GoalsVisitor}" CanEdit="{Binding CanEdit}" IsVisible="{Binding HasPrediction}" />
             <Label Text="{l:Translate PredictionLocked}" IsVisible="{Binding IsLocked}" HorizontalTextAlignment="Center" Style="{StaticResource ErrorLabel}" />
             <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" HorizontalTextAlignment="Center" Style="{StaticResource ErrorLabel}" />
             <Button Text="{l:Translate Retry}" Command="{Binding LoadCommand}" IsVisible="{Binding LoadFailed}" Style="{StaticResource LinkButton}" />

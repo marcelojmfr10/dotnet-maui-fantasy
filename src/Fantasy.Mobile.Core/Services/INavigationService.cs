@@ -21,11 +21,18 @@ public static class Routes
     public const string MatchPredictions = "match-predictions";
     public const string Positions = "positions";
     public const string Balance = "balance";
+    public const string TournamentMatches = "tournament-matches";
+    public const string CloseMatch = "close-match";
 
     /// <summary>Parámetro con el Id del grupo, para las páginas de grupos.</summary>
     public const string GroupId = "groupId";
 
     public const string PredictionId = "predictionId";
+
+    public const string MatchId = "matchId";
+
+    /// <summary>Parámetro con el torneo completo (<c>Tournament</c>).</summary>
+    public const string Tournament = "tournament";
 
     /// <summary>Parámetro con el partido completo (<c>Match</c>).</summary>
     public const string Match = "match";

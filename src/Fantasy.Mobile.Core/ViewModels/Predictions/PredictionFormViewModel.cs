@@ -112,13 +112,13 @@ public sealed partial class PredictionFormViewModel(IApiClient api, IRealtimeSer
             return;
         }
 
-        if (ReadGoals(GoalsLocal) is not { } local)
+        if (Score.Read(GoalsLocal) is not { } local)
         {
             ErrorMessage = Localizer.Get("GoalsLocalError");
             return;
         }
 
-        if (ReadGoals(GoalsVisitor) is not { } visitor)
+        if (Score.Read(GoalsVisitor) is not { } visitor)
         {
             ErrorMessage = Localizer.Get("GoalsVisitorError");
             return;
@@ -150,7 +150,4 @@ public sealed partial class PredictionFormViewModel(IApiClient api, IRealtimeSer
         IsLocked = _timer.IsLocked(Prediction!.Match!);
         _timer.Schedule([Prediction.Match!], UpdateLock);
     }
-
-    private static int? ReadGoals(string text) =>
-        int.TryParse(text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var goals) ? goals : null;
 }

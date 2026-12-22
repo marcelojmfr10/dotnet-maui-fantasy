@@ -85,6 +85,8 @@ public sealed class Match
     public int? GoalsLocal { get; set; }
     public int? GoalsVisitor { get; set; }
 
+    public bool HasResult => IsClosed || GoalsLocal is not null || GoalsVisitor is not null;
+
     public DateTime LocalDate => DateTime.SpecifyKind(Date, DateTimeKind.Utc).ToLocalTime();
 }
 

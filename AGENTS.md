@@ -33,3 +33,6 @@ dotnet build src/Fantasy.Mobile -t:Run    # requiere un emulador abierto
 - Tiempo real: el ViewModel redefine `Listen()` con `IRealtimeService.Listen`; `ViewModelBase` lo activa al mostrarse la página y lo libera al ocultarse. Los avisos solo traen Ids: volver a pedir los datos.
 - Tratar siempre `RealtimeKind.Reconnected` como «pudo cambiar todo».
 - Para actualizar una lista ya visible, `ReloadAsync` (conserva la posición); `RefreshAsync` vuelve al principio.
+- Cerrar un partido (`CloseMatchViewModel`): `PUT api/matches/full` reemplaza el partido entero. Volver a leerlo justo antes y devolver `Date` tal como llegó (UTC sin zona), nunca `LocalDate`.
+- La pestaña `Partidos` se quita en `AppShell` si el usuario no es `Admin`. Es solo interfaz: el permiso lo aplica el API.
+- Casillas de goles: `Controls/ScoreEditorView` y `Score.Read`, compartidos con el pronóstico.

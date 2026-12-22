@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:l="clr-namespace:Fantasy.Mobile.Extensions"
+               xmlns:pages="clr-namespace:Fantasy.Mobile.Pages"
+               xmlns:controls="clr-namespace:Fantasy.Mobile.Controls"
+               xmlns:models="clr-namespace:Fantasy.Mobile.Core.Models;assembly=Fantasy.Mobile.Core"
+               xmlns:vm="clr-namespace:Fantasy.Mobile.Core.ViewModels.Matches;assembly=Fantasy.Mobile.Core"
+               x:Class="Fantasy.Mobile.Pages.Matches.CloseMatchPage"
+               x:DataType="vm:CloseMatchViewModel"
+               Title="{l:Translate CloseMatch}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="{Binding DateText}" HorizontalTextAlignment="Center" Style="{StaticResource DataLabel}" />
+            <controls:ScoreEditorView Match="{Binding Match}" GoalsLocal="{Binding GoalsLocal}" GoalsVisitor="{Binding GoalsVisitor}" CanEdit="{Binding CanClose}" IsVisible="{Binding HasMatch}" />
+            <Label Text="{l:Translate MatchAlreadyClosed}" IsVisible="{Binding IsClosed}" HorizontalTextAlignment="Center" Style="{StaticResource ErrorLabel}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" HorizontalTextAlignment="Center" Style="{StaticResource ErrorLabel}" />
+            <Button Text="{l:Translate Retry}" Command="{Binding LoadCommand}" IsVisible="{Binding LoadFailed}" Style="{StaticResource LinkButton}" />
+            <Button Text="{l:Translate CloseMatch}" Command="{Binding SaveCommand}" IsVisible="{Binding CanClose}" IsEnabled="{Binding IsNotBusy}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</pages:AppPage>

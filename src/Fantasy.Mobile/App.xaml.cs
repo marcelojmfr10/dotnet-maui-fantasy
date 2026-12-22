@@ -27,7 +27,7 @@ public partial class App : Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         // Android puede recrear la ventana con el proceso vivo: la sesión ya está cargada.
-        _window = new Window(_session.IsAuthenticated ? new AppShell() : new LoadingPage());
+        _window = new Window(_session.IsAuthenticated ? CreateAppShell() : new LoadingPage());
 
         // En segundo plano se desconecta, para no gastar batería ni datos.
         _realtime.Start();
@@ -41,6 +41,8 @@ public partial class App : Application
 
         return _window;
     }
+
+    private AppShell CreateAppShell() => new(_session.User is { IsAdmin: true });
 
     private async Task RestoreSessionAsync()
     {
@@ -60,7 +62,7 @@ public partial class App : Application
         {
             if (_window.Page is not AppShell)
             {
-                _window.Page = new AppShell();
+                _window.Page = CreateAppShell();
             }
         }
         else if (_window.Page is not AuthShell)

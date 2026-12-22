@@ -22,6 +22,15 @@
   <data name="ChooseImage" xml:space="preserve">
     <value>Choose image</value>
   </data>
+  <data name="CloseMatch" xml:space="preserve">
+    <value>Close Match</value>
+  </data>
+  <data name="CloseMatchConfirm" xml:space="preserve">
+    <value>{0} {1} {2}. Points will be assigned and the result cannot be changed from the app.</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
   <data name="Code" xml:space="preserve">
     <value>Code</value>
   </data>
@@ -175,6 +184,15 @@
   <data name="LogoutConfirm" xml:space="preserve">
     <value>Are you sure you want to log out?</value>
   </data>
+  <data name="MatchAlreadyClosed" xml:space="preserve">
+    <value>This match is already closed.</value>
+  </data>
+  <data name="MatchNotStarted" xml:space="preserve">
+    <value>Warning: this match has not started yet.</value>
+  </data>
+  <data name="Matches" xml:space="preserve">
+    <value>Matches</value>
+  </data>
   <data name="MaxLength" xml:space="preserve">
     <value>The field {0} cannot be longer than {1} characters</value>
   </data>
@@ -199,6 +217,9 @@
   <data name="NoGroups" xml:space="preserve">
     <value>You are not in any group yet. Create one or join with a code.</value>
   </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>This tournament has no matches yet.</value>
+  </data>
   <data name="NoPositions" xml:space="preserve">
     <value>No points yet: they are assigned when a match is closed.</value>
   </data>
@@ -210,6 +231,9 @@
   </data>
   <data name="NoResults" xml:space="preserve">
     <value>No results for this search.</value>
+  </data>
+  <data name="NoTournaments" xml:space="preserve">
+    <value>There are no active tournaments.</value>
   </data>
   <data name="NotUserYet" xml:space="preserve">
     <value>Don't have an account? Sign up</value>
