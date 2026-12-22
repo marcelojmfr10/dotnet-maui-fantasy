@@ -1,6 +1,7 @@
 using System.Net;
 using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Services;
 using Fantasy.Mobile.Core.ViewModels.Predictions;
 using Fantasy.Mobile.Tests.Auth;
@@ -18,6 +19,7 @@ public class PredictionViewModelTests
     private static readonly DateTimeOffset Now = new(2026, 12, 22, 12, 0, 0, TimeSpan.Zero);
 
     private readonly FakeApi _api = new();
+    private readonly FakeRealtime _realtime = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeDialogs _dialogs = new();
     private readonly FakeTimeProvider _clock = new(Now);
@@ -117,17 +119,15 @@ public class PredictionViewModelTests
     }
 
     [TestMethod]
-    public async Task ReturningFromEdit_UpdatesOnlyThatPrediction()
+    public async Task ReturningFromEdit_ShowsNewScore()
     {
         var list = await OpenListAsync(minutesLeft: 60);
         await list.Items[0].OpenCommand.ExecuteAsync(null);
-        var item = list.Items[0];
-        _api.On("GET api/predictions/7", Prediction(60, 3, 2));
+        _api.On(ListUrl, $"[{Prediction(60, 3, 2)}]");
 
         await list.OnAppearingAsync();
 
-        Assert.AreSame(item, list.Items[0]);
-        Assert.AreEqual("3 : 2", item.ScoreText);
+        Assert.AreEqual("3 : 2", list.Items.Single().ScoreText);
     }
 
     [TestMethod]
@@ -191,7 +191,7 @@ public class PredictionViewModelTests
     [TestMethod]
     public async Task Form_LoadFails_AllowsRetry()
     {
-        var form = new PredictionFormViewModel(_api.Client, _clock, _navigation);
+        var form = new PredictionFormViewModel(_api.Client, _realtime, _clock, _navigation);
 
         await form.OnAppearingAsync();
 
@@ -204,7 +204,7 @@ public class PredictionViewModelTests
     {
         _api.On("GET api/predictions/positions?id=4&page=1&recordsNumber=20",
             """[{"user":{"email":"a@x"},"points":20},{"user":{"email":"b@x"},"points":20},{"user":{"email":"c@x"},"points":10}]""");
-        var positions = new PositionsViewModel(_api.Client, _navigation);
+        var positions = new PositionsViewModel(_api.Client, _realtime, _navigation);
         positions.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4 });
 
         await positions.OnAppearingAsync();
@@ -216,7 +216,7 @@ public class PredictionViewModelTests
     public async Task Positions_Search_HidesPlace()
     {
         _api.On("GET api/predictions/positions?id=4&page=1&recordsNumber=20&filter=c", """[{"user":{"email":"c@x"},"points":10}]""");
-        var positions = new PositionsViewModel(_api.Client, _navigation) { Filter = "c" };
+        var positions = new PositionsViewModel(_api.Client, _realtime, _navigation) { Filter = "c" };
         positions.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4 });
 
         await positions.RefreshAsync();
@@ -228,12 +228,58 @@ public class PredictionViewModelTests
     public async Task Balance_AsksForThatPerson()
     {
         _api.On("GET api/predictions/paginatedBalance?id=4&email=c%2B1%40x&page=1&recordsNumber=20", $"[{Prediction(-60, 1, 0, points: 10)}]");
-        var balance = new BalanceViewModel(_api.Client);
+        var balance = new BalanceViewModel(_api.Client, _realtime);
         balance.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4, [Routes.User] = new User { Email = "c+1@x" } });
 
         await balance.OnAppearingAsync();
 
         Assert.AreEqual("Puntos: 10", balance.Items.Single().PointsText);
+    }
+
+    [TestMethod]
+    public async Task List_MatchClosed_ShowsPoints_WhileVisible()
+    {
+        var list = await OpenListAsync(minutesLeft: 60);
+        await list.AppearAsync();
+        _api.On(ListUrl, $"[{Prediction(60, 1, 0, points: 10)}]");
+
+        _realtime.Raise(RealtimeKind.Match, 5);
+        Assert.AreEqual("Puntos: 10", list.Items.Single().PointsText);
+
+        list.Disappear();
+        Assert.AreEqual(0, _realtime.Groups.Count());
+    }
+
+    [TestMethod]
+    public async Task Form_MatchClosedByAdmin_Locks_AndKeepsTypedGoals()
+    {
+        var form = await OpenFormAsync(minutesLeft: 60);
+        await form.AppearAsync();
+        form.GoalsLocal = "3";
+        _api.On("GET api/predictions/7", Prediction(5));
+
+        _realtime.Raise(RealtimeKind.Match, 99);
+        Assert.IsTrue(form.CanEdit);
+        _realtime.Raise(RealtimeKind.Match, 5);
+
+        Assert.IsFalse(form.CanEdit);
+        Assert.AreEqual("3", form.GoalsLocal);
+    }
+
+    [TestMethod]
+    public async Task MatchPredictions_ResultArrives_UpdatesScoreAndPoints()
+    {
+        const string url = "GET api/predictions/paginatedAllPredictions?id=4&id2=5&page=1&recordsNumber=20";
+        _api.On(url, $"[{Prediction(5, 1, 0)}]");
+        var list = new MatchPredictionsViewModel(_api.Client, _realtime);
+        list.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4, [Routes.Match] = new Match { Id = 5 } });
+        await list.AppearAsync();
+        _api.On(url, $"[{Prediction(5, 1, 0, points: 10)}]").On("GET api/matches/5", """{"id":5,"goalsLocal":1,"goalsVisitor":0}""");
+
+        _realtime.Raise(RealtimeKind.Match, 5);
+
+        Assert.AreEqual("1 : 0", list.ScoreText);
+        Assert.AreEqual("Puntos: 10", list.Items.Single().PointsText);
     }
 
     // De 30 en 30 segundos, como espera el temporizador.
@@ -256,7 +302,7 @@ public class PredictionViewModelTests
         var session = new Session(new FakeTokenStore(), TimeProvider.System);
         await session.SignInAsync(TestTokens.Create(DateTimeOffset.UtcNow.AddDays(1), "User", "ana@test.com"));
         _api.On(CheckUrl).On(MemberUrl, $$"""{"id":1,"isActive":{{(isActive ? "true" : "false")}} }""").On(ListUrl, $"[{Prediction(minutesLeft)}]");
-        var list = new PredictionsViewModel(_api.Client, session, _clock, _navigation, _dialogs);
+        var list = new PredictionsViewModel(_api.Client, _realtime, session, _clock, _navigation, _dialogs);
         list.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4 });
         await list.OnAppearingAsync();
         return list;
@@ -265,8 +311,8 @@ public class PredictionViewModelTests
     private async Task<PredictionFormViewModel> OpenFormAsync(int minutesLeft)
     {
         _api.On("GET api/predictions/7", Prediction(minutesLeft));
-        var form = new PredictionFormViewModel(_api.Client, _clock, _navigation);
-        form.Receive(new Dictionary<string, object> { [Routes.PredictionId] = 7 });
+        var form = new PredictionFormViewModel(_api.Client, _realtime, _clock, _navigation);
+        form.Receive(new Dictionary<string, object> { [Routes.PredictionId] = 7, [Routes.GroupId] = 4 });
         await form.OnAppearingAsync();
         return form;
     }

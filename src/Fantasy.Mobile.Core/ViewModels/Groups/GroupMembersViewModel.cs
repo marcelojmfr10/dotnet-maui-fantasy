@@ -2,12 +2,13 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Resources;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Core.ViewModels.Groups;
 
-public sealed class GroupMembersViewModel(IApiClient api) : PagedListViewModel<UserGroup, GroupMember>(api)
+public sealed class GroupMembersViewModel(IApiClient api, IRealtimeService realtime) : PagedListViewModel<UserGroup, GroupMember>(api)
 {
     private int _groupId;
 
@@ -21,9 +22,15 @@ public sealed class GroupMembersViewModel(IApiClient api) : PagedListViewModel<U
         }
     }
 
-    public override Task OnAppearingAsync() => RefreshAsync();
+    protected override IDisposable Listen() => realtime.Listen(_groupId, message =>
+    {
+        if (message.Kind is RealtimeKind.Members or RealtimeKind.Reconnected)
+        {
+            _ = ReloadAsync();
+        }
+    });
 
-    protected override GroupMember ToItem(UserGroup model) => new(model, ToggleAsync);
+    protected override GroupMember ToItem(UserGroup model, IReadOnlyList<GroupMember> previous) => new(model, ToggleAsync);
 
     private async Task ToggleAsync(GroupMember member)
     {

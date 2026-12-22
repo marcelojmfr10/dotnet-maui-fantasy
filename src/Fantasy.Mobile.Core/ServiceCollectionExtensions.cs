@@ -1,5 +1,6 @@
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Auth;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.ViewModels.Auth;
 using Fantasy.Mobile.Core.ViewModels.Groups;
 using Fantasy.Mobile.Core.ViewModels.Predictions;
@@ -23,6 +24,9 @@ public static class ServiceCollectionExtensions
                 client.Timeout = TimeSpan.FromSeconds(60);
             })
             .AddHttpMessageHandler<AuthHeaderHandler>();
+
+        services.AddSingleton<Func<IHubLink>>(provider => () => ActivatorUtilities.CreateInstance<SignalRLink>(provider));
+        services.AddSingleton<IRealtimeService, RealtimeService>();
 
         services.AddTransient<LoginViewModel>();
         services.AddTransient<RegisterViewModel>();

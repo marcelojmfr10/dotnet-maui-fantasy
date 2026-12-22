@@ -13,6 +13,9 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
 {
     public const int PageSize = 20;
 
+    // Límite del API por petición.
+    private const int MaxPageSize = 200;
+
     private CancellationTokenSource _loading = new();
     private int _nextPage = 1;
     private bool _hasMore;
@@ -41,7 +44,11 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
 
     protected virtual string EmptyKey => "NoRecords";
 
-    protected abstract TItem ToItem(TModel model);
+    /// <param name="previous">Elementos que van antes en la lista.</param>
+    protected abstract TItem ToItem(TModel model, IReadOnlyList<TItem> previous);
+
+    /// <summary>Carga la primera vez; al volver actualiza sin perder la posición.</summary>
+    public override Task OnAppearingAsync() => ReloadAsync();
 
     /// <summary>Trabajo previo a pedir la primera página.</summary>
     protected virtual Task BeforeRefreshAsync(CancellationToken cancellationToken) => Task.CompletedTask;
@@ -53,7 +60,12 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
 
     /// <summary>Vuelve a cargar desde la primera página. Una carga anterior en curso se descarta.</summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
-    public async Task RefreshAsync()
+    public Task RefreshAsync() => LoadAsync(keepPosition: false);
+
+    /// <summary>Actualiza lo ya cargado sin mover la lista.</summary>
+    protected Task ReloadAsync() => LoadAsync(keepPosition: Items.Count > 0);
+
+    private async Task LoadAsync(bool keepPosition)
     {
         await _loading.CancelAsync();
         var loading = _loading = new CancellationTokenSource();
@@ -62,14 +74,24 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
         try
         {
             await BeforeRefreshAsync(loading.Token);
-            var page = await LoadPageAsync(1, loading.Token);
+            var pages = keepPosition ? Math.Clamp((Items.Count + PageSize - 1) / PageSize, 1, MaxPageSize / PageSize) : 1;
+            var page = await LoadPageAsync(1, pages * PageSize, loading.Token);
             if (page is null)
             {
                 return;
             }
 
-            Items.Clear();
-            Append(page, 1);
+            if (keepPosition)
+            {
+                Replace(page);
+            }
+            else
+            {
+                Items.Clear();
+                Append(page);
+            }
+
+            OnLoaded(pages, hasMore: page.Count == pages * PageSize);
         }
         catch (OperationCanceledException)
         {
@@ -97,9 +119,10 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
         _isLoadingMore = true;
         try
         {
-            if (await LoadPageAsync(number, loading.Token) is { } page)
+            if (await LoadPageAsync(number, PageSize, loading.Token) is { } page)
             {
-                Append(page, number);
+                Append(page);
+                OnLoaded(number, hasMore: page.Count == PageSize);
             }
         }
         catch (OperationCanceledException)
@@ -120,9 +143,9 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
         }
     }
 
-    private async Task<List<TModel>?> LoadPageAsync(int number, CancellationToken cancellationToken)
+    private async Task<List<TModel>?> LoadPageAsync(int number, int size, CancellationToken cancellationToken)
     {
-        var url = $"{Url}{(Url.Contains('?') ? '&' : '?')}page={number}&recordsNumber={PageSize}";
+        var url = $"{Url}{(Url.Contains('?') ? '&' : '?')}page={number}&recordsNumber={size}";
         if (!string.IsNullOrWhiteSpace(Filter))
         {
             url += $"&filter={Uri.EscapeDataString(Filter.Trim())}";
@@ -134,15 +157,45 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
         return result.Value;
     }
 
-    private void Append(List<TModel> page, int number)
+    private void Append(List<TModel> page)
     {
         foreach (var model in page)
         {
-            Items.Add(ToItem(model));
+            Items.Add(ToItem(model, Items));
+        }
+    }
+
+    // Elemento a elemento: vaciar la lista la llevaría al principio.
+    private void Replace(List<TModel> page)
+    {
+        var items = new List<TItem>(page.Count);
+        foreach (var model in page)
+        {
+            items.Add(ToItem(model, items));
         }
 
-        _nextPage = number + 1;
-        _hasMore = page.Count == PageSize;
+        for (var i = 0; i < items.Count; i++)
+        {
+            if (i < Items.Count)
+            {
+                Items[i] = items[i];
+            }
+            else
+            {
+                Items.Add(items[i]);
+            }
+        }
+
+        while (Items.Count > items.Count)
+        {
+            Items.RemoveAt(Items.Count - 1);
+        }
+    }
+
+    private void OnLoaded(int lastPage, bool hasMore)
+    {
+        _nextPage = lastPage + 1;
+        _hasMore = hasMore;
         EmptyText = Localizer.Get(string.IsNullOrWhiteSpace(Filter) ? EmptyKey : "NoResults");
         IsEmpty = Items.Count == 0;
         OnItemsChanged();

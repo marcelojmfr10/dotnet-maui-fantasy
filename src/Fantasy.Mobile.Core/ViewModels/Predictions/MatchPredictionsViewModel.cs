@@ -1,12 +1,13 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Core.ViewModels.Predictions;
 
 /// <summary>Pronósticos de todo el grupo para un partido ya bloqueado.</summary>
-public sealed partial class MatchPredictionsViewModel(IApiClient api) : PagedListViewModel<Prediction, UserPrediction>(api)
+public sealed partial class MatchPredictionsViewModel(IApiClient api, IRealtimeService realtime) : PagedListViewModel<Prediction, UserPrediction>(api)
 {
     private int _groupId;
 
@@ -27,9 +28,26 @@ public sealed partial class MatchPredictionsViewModel(IApiClient api) : PagedLis
         }
     }
 
-    public override Task OnAppearingAsync() => RefreshAsync();
+    protected override IDisposable Listen() => realtime.Listen(_groupId, message =>
+    {
+        if (message.Kind is RealtimeKind.Reconnected || (message.Kind is RealtimeKind.Match && message.Id == Match?.Id))
+        {
+            _ = ReloadMatchAsync();
+        }
+    });
 
-    protected override UserPrediction ToItem(Prediction model) => new(model);
+    private async Task ReloadMatchAsync()
+    {
+        var result = await Api.GetAsync<Match>($"api/matches/{Match!.Id}");
+        if (result.IsSuccess)
+        {
+            Match = result.Value;
+        }
+
+        await ReloadAsync();
+    }
+
+    protected override UserPrediction ToItem(Prediction model, IReadOnlyList<UserPrediction> previous) => new(model);
 }
 
 public sealed class UserPrediction(Prediction prediction)

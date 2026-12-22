@@ -3,14 +3,16 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Resources;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Core.ViewModels.Predictions;
 
-public sealed partial class PredictionFormViewModel(IApiClient api, TimeProvider clock, INavigationService navigation) : ViewModelBase
+public sealed partial class PredictionFormViewModel(IApiClient api, IRealtimeService realtime, TimeProvider clock, INavigationService navigation) : ViewModelBase
 {
     private readonly LockTimer _timer = new(clock);
+    private int _groupId;
     private int _predictionId;
 
     [ObservableProperty]
@@ -37,9 +39,10 @@ public sealed partial class PredictionFormViewModel(IApiClient api, TimeProvider
 
     public override void Receive(IDictionary<string, object> parameters)
     {
-        if (parameters.TryGetValue(Routes.PredictionId, out var id))
+        if (parameters.TryGetValue(Routes.PredictionId, out var id) && parameters.TryGetValue(Routes.GroupId, out var groupId))
         {
             _predictionId = (int)id;
+            _groupId = (int)groupId;
         }
     }
 
@@ -52,6 +55,25 @@ public sealed partial class PredictionFormViewModel(IApiClient api, TimeProvider
 
         UpdateLock();
         return Task.CompletedTask;
+    }
+
+    protected override IDisposable Listen() => realtime.Listen(_groupId, message =>
+    {
+        if (message.Kind is RealtimeKind.Reconnected || (message.Kind is RealtimeKind.Match && message.Id == Prediction?.MatchId))
+        {
+            _ = ReloadMatchAsync();
+        }
+    });
+
+    // Pudo cambiar la hora o cerrarse. Los goles escritos no se tocan.
+    private async Task ReloadMatchAsync()
+    {
+        var result = await api.GetAsync<Prediction>($"api/predictions/{_predictionId}");
+        if (result.IsSuccess && HasPrediction)
+        {
+            Prediction = result.Value;
+            UpdateLock();
+        }
     }
 
     public override void OnDisappearing() => _timer.Stop();
