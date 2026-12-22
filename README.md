@@ -38,6 +38,10 @@ dotnet build src/Fantasy.Mobile -t:Run
 
 Las URL están en `src/Fantasy.Mobile.Core/Api/ApiSettings.cs`. El HTTP sin cifrar solo se permite en Debug.
 
+## Cuenta
+
+Desde la app se puede registrar, iniciar y cerrar sesión, reenviar la confirmación y pedir la recuperación de contraseña. Los enlaces de los correos se abren en la web.
+
 ## Pruebas
 
 ```bash
