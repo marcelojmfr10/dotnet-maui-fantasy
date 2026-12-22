@@ -73,6 +73,12 @@
   <data name="SessionExpired" xml:space="preserve">
     <value>Tu sesión ha caducado. Vuelve a iniciar sesión.</value>
   </data>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Aplicación de pronósticos futboleros</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Apuestas futboleras</value>
+  </data>
   <data name="UnexpectedError" xml:space="preserve">
     <value>Ha ocurrido un error inesperado. Inténtalo más tarde.</value>
   </data>
