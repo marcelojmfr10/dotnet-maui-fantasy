@@ -42,6 +42,10 @@ Las URL están en `src/Fantasy.Mobile.Core/Api/ApiSettings.cs`. El HTTP sin cifr
 
 Desde la app se puede registrar, iniciar y cerrar sesión, reenviar la confirmación y pedir la recuperación de contraseña. Los enlaces de los correos se abren en la web.
 
+## Perfil
+
+Foto, nombre, país y teléfono se editan en **Perfil**; el correo no se puede cambiar. Desde ahí también se cambia la contraseña. Cambiar de país necesita un backend que incluya el arreglo de `fix/profile-country`.
+
 ## Grupos
 
 - **Mis grupos:** lista con búsqueda y carga por páginas de 20.

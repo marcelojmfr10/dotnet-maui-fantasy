@@ -36,3 +36,5 @@ dotnet build src/Fantasy.Mobile -t:Run    # requiere un emulador abierto
 - Cerrar un partido (`CloseMatchViewModel`): `PUT api/matches/full` reemplaza el partido entero. Volver a leerlo justo antes y devolver `Date` tal como llegó (UTC sin zona), nunca `LocalDate`.
 - La pestaña `Partidos` se quita en `AppShell` si el usuario no es `Admin`. Es solo interfaz: el permiso lo aplica el API.
 - Casillas de goles: `Controls/ScoreEditorView` y `Score.Read`, compartidos con el pronóstico.
+- El nombre y la foto del usuario salen del token. Tras `PUT api/accounts` hay que guardar el token nuevo con `Session.SignInAsync`.
+- Fotos e imágenes al guardar: base64 si es nueva, `null` si no cambió. Nunca devolver la URL.

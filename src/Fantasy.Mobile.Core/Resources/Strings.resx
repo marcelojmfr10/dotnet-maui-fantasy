@@ -19,6 +19,9 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
   <data name="ChooseImage" xml:space="preserve">
     <value>Choose image</value>
   </data>
@@ -39,6 +42,12 @@
   </data>
   <data name="Country" xml:space="preserve">
     <value>Country</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>Current Password</value>
+  </data>
+  <data name="CurrentPasswordIncorrect" xml:space="preserve">
+    <value>The current password is incorrect.</value>
   </data>
   <data name="Deactivate" xml:space="preserve">
     <value>Deactivate</value>
@@ -105,6 +114,9 @@
   </data>
   <data name="EditGroup" xml:space="preserve">
     <value>Edit group</value>
+  </data>
+  <data name="EditProfile" xml:space="preserve">
+    <value>Edit profile</value>
   </data>
   <data name="Email" xml:space="preserve">
     <value>Email</value>
@@ -214,6 +226,9 @@
   <data name="NewGroup" xml:space="preserve">
     <value>New group</value>
   </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
   <data name="NoGroups" xml:space="preserve">
     <value>You are not in any group yet. Create one or join with a code.</value>
   </data>
@@ -246,6 +261,9 @@
   </data>
   <data name="PasswordAndConfirmationDifferent" xml:space="preserve">
     <value>The password and confirmation are not the same</value>
+  </data>
+  <data name="PasswordChangedSuccessfully" xml:space="preserve">
+    <value>Password changed successfully</value>
   </data>
   <data name="PasswordConfirm" xml:space="preserve">
     <value>Password Confirm</value>
