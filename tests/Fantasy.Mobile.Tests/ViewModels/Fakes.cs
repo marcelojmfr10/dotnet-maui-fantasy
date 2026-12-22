@@ -79,6 +79,8 @@ public sealed class FakeDialogs : IDialogService
 {
     public bool Answer { get; set; }
 
+    public string? LastQuestion { get; private set; }
+
     public List<string> Alerts { get; } = [];
 
     public Task AlertAsync(string title, string message)
@@ -87,7 +89,11 @@ public sealed class FakeDialogs : IDialogService
         return Task.CompletedTask;
     }
 
-    public Task<bool> ConfirmAsync(string title, string message, string accept) => Task.FromResult(Answer);
+    public Task<bool> ConfirmAsync(string title, string message, string accept)
+    {
+        LastQuestion = message;
+        return Task.FromResult(Answer);
+    }
 }
 
 /// <summary>API con una respuesta por "MÉTODO ruta". Lo no configurado responde 404.</summary>

@@ -3,6 +3,7 @@ using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.ViewModels.Auth;
 using Fantasy.Mobile.Core.ViewModels.Groups;
+using Fantasy.Mobile.Core.ViewModels.Matches;
 using Fantasy.Mobile.Core.ViewModels.Predictions;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -43,6 +44,9 @@ public static class ServiceCollectionExtensions
         services.AddTransient<MatchPredictionsViewModel>();
         services.AddTransient<PositionsViewModel>();
         services.AddTransient<BalanceViewModel>();
+        services.AddTransient<TournamentsViewModel>();
+        services.AddTransient<TournamentMatchesViewModel>();
+        services.AddTransient<CloseMatchViewModel>();
 
         return services;
     }

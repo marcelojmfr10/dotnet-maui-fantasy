@@ -13,7 +13,7 @@ public sealed class LockTimer(TimeProvider clock)
     private CancellationTokenSource? _waiting;
 
     public bool IsLocked(Match match) =>
-        match.IsClosed || match.GoalsLocal is not null || match.GoalsVisitor is not null || TimeLeft(match) <= TimeSpan.Zero;
+        match.HasResult || TimeLeft(match) <= TimeSpan.Zero;
 
     /// <summary>Llama a <paramref name="onLock"/> cuando se bloquee el siguiente partido. Reemplaza al aviso anterior.</summary>
     public void Schedule(IEnumerable<Match> matches, Action onLock)
