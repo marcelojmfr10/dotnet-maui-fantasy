@@ -24,3 +24,6 @@ dotnet build src/Fantasy.Mobile -t:Run    # requiere un emulador abierto
 - Login y app son dos Shell distintos (`AuthShell`, `AppShell`). `App` cambia de uno a otro al escuchar `Session.Changed`; los ViewModels no navegan al entrar o salir.
 - Los ViewModels heredan de `ViewModelBase` y envuelven sus acciones en `RunAsync`. Las validaciones están en `InputRules`; las de contraseña copian las de Identity en el backend.
 - Página nueva: ruta en `Routes`, ViewModel en `AddFantasyCore`, página y `Routing.RegisterRoute` en `MauiProgram`.
+- Las páginas heredan de `AppPage`: pasa los parámetros a `ViewModelBase.Receive` y avisa con `OnAppearingAsync`. No repetirlo en el code-behind.
+- Listas: heredar de `PagedListViewModel` (páginas, búsqueda, texto de lista vacía).
+- Imágenes: `{StaticResource Image}` acepta URL o bytes y pone la imagen por defecto. Las fotos se eligen con `IPhotoPicker`, que corrige el giro y reduce el tamaño.
