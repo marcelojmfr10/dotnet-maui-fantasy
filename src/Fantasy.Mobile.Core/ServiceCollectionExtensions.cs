@@ -34,6 +34,8 @@ public static class ServiceCollectionExtensions
         services.AddTransient<RecoverPasswordViewModel>();
         services.AddTransient<ResendConfirmationViewModel>();
         services.AddTransient<ProfileViewModel>();
+        services.AddTransient<EditProfileViewModel>();
+        services.AddTransient<ChangePasswordViewModel>();
         services.AddTransient<GroupsViewModel>();
         services.AddTransient<GroupDetailsViewModel>();
         services.AddTransient<GroupFormViewModel>();

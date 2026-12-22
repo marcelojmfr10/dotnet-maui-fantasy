@@ -184,7 +184,7 @@ public class AuthViewModelTests
         await _session.SignInAsync(TestTokens.Create(DateTimeOffset.UtcNow.AddDays(1)));
         _dialogs.Answer = confirmed;
 
-        await new ProfileViewModel(_session, _dialogs).LogoutCommand.ExecuteAsync(null);
+        await new ProfileViewModel(_session, _navigation, _dialogs).LogoutCommand.ExecuteAsync(null);
 
         Assert.AreEqual(!confirmed, _session.IsAuthenticated);
     }

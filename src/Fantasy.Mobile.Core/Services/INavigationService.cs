@@ -12,6 +12,8 @@ public static class Routes
     public const string Register = "register";
     public const string RecoverPassword = "recover-password";
     public const string ResendConfirmation = "resend-confirmation";
+    public const string EditProfile = "edit-profile";
+    public const string ChangePassword = "change-password";
     public const string GroupDetails = "group";
     public const string GroupForm = "group-form";
     public const string GroupMembers = "group-members";
