@@ -51,6 +51,12 @@ Desde la app se puede registrar, iniciar y cerrar sesión, reenviar la confirmac
 
 Para ver en el emulador las imágenes guardadas en Azurite: `adb reverse tcp:10000 tcp:10000`.
 
+## Pronósticos
+
+- **Predicciones:** tus marcadores en el grupo. Se editan hasta 10 minutos antes del partido y solo si estás activo en el grupo. La pantalla se bloquea sola al llegar la hora.
+- **Ver predicciones:** con el partido bloqueado se ven los marcadores de todo el grupo.
+- **Posiciones:** suma de puntos; los empatados comparten puesto. Al pulsar una persona se ve su resumen.
+
 ## Pruebas
 
 ```bash
