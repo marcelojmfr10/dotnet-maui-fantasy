@@ -4,6 +4,15 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ConfirmEmail" xml:space="preserve">
+    <value>Email confirmation</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
   <data name="ERR001" xml:space="preserve">
     <value>Record not found</value>
   </data>
@@ -61,14 +70,104 @@
   <data name="ERR019" xml:space="preserve">
     <value>You are not active in this group.</value>
   </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
   <data name="EmailAlreadyExists" xml:space="preserve">
     <value>The email you enter already exists</value>
+  </data>
+  <data name="EmailNotRegistered" xml:space="preserve">
+    <value>There is no account with that email.</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Firstname</value>
   </data>
   <data name="Forbidden" xml:space="preserve">
     <value>You do not have permission to do this.</value>
   </data>
+  <data name="ForgottenYourPassword" xml:space="preserve">
+    <value>Have you forgotten your password?</value>
+  </data>
+  <data name="Hello" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Lastname</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="LogoutConfirm" xml:space="preserve">
+    <value>Are you sure you want to log out?</value>
+  </data>
+  <data name="MaxLength" xml:space="preserve">
+    <value>The field {0} cannot be longer than {1} characters</value>
+  </data>
   <data name="NetworkError" xml:space="preserve">
     <value>Could not connect to the server. Check your connection and try again.</value>
+  </data>
+  <data name="NotUserYet" xml:space="preserve">
+    <value>Don't have an account? Sign up</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordAndConfirmationDifferent" xml:space="preserve">
+    <value>The password and confirmation are not the same</value>
+  </data>
+  <data name="PasswordConfirm" xml:space="preserve">
+    <value>Password Confirm</value>
+  </data>
+  <data name="PasswordRecovery" xml:space="preserve">
+    <value>Password Recovery</value>
+  </data>
+  <data name="PasswordRules" xml:space="preserve">
+    <value>The password must have {0} to {1} characters, with uppercase, lowercase, a number and a symbol.</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="RecoverPasswordHint" xml:space="preserve">
+    <value>We will email you a link to choose a new password.</value>
+  </data>
+  <data name="RecoverPasswordSent" xml:space="preserve">
+    <value>Check your email and open the link to choose a new password.</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>The field {0} is required</value>
+  </data>
+  <data name="ResendAccountActivationEmail" xml:space="preserve">
+    <value>Resend account activation email</value>
+  </data>
+  <data name="ResendConfirmationHint" xml:space="preserve">
+    <value>We will email you the link to activate your account again.</value>
+  </data>
+  <data name="ResendConfirmationSent" xml:space="preserve">
+    <value>Check your email and open the link to activate your account.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="SendEmailConfirmationMessage" xml:space="preserve">
+    <value>Your account has been created successfully. An email has been sent to you with instructions on how to activate your account</value>
   </data>
   <data name="SessionExpired" xml:space="preserve">
     <value>Your session has expired. Log in again.</value>
@@ -81,5 +180,11 @@
   </data>
   <data name="UnexpectedError" xml:space="preserve">
     <value>Something went wrong. Try again later.</value>
+  </data>
+  <data name="UserRegister" xml:space="preserve">
+    <value>User Registration</value>
+  </data>
+  <data name="ValidEmail" xml:space="preserve">
+    <value>You must enter a valid email</value>
   </data>
 </root>
