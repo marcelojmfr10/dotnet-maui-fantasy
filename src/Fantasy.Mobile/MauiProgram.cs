@@ -1,4 +1,7 @@
+using Fantasy.Mobile.Core;
 using Fantasy.Mobile.Core.Api;
+using Fantasy.Mobile.Core.Auth;
+using Fantasy.Mobile.Services;
 using Microsoft.Extensions.Logging;
 
 namespace Fantasy.Mobile;
@@ -18,10 +21,13 @@ public static class MauiProgram
 
 #if DEBUG
         builder.Logging.AddDebug();
-        builder.Services.AddSingleton(ApiSettings.Emulator);
+        builder.Services.AddFantasyCore(ApiSettings.Emulator);
 #else
-        builder.Services.AddSingleton(ApiSettings.Production);
+        builder.Services.AddFantasyCore(ApiSettings.Production);
 #endif
+
+        builder.Services.AddSingleton(SecureStorage.Default);
+        builder.Services.AddSingleton<ITokenStore, SecureTokenStore>();
 
         return builder.Build();
     }
