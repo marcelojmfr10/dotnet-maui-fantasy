@@ -10,6 +10,8 @@ public sealed partial class GroupsViewModel(IApiClient api, INavigationService n
 {
     protected override string Url => "api/groups/paginated";
 
+    protected override string EmptyKey => "NoGroups";
+
     protected override Group ToItem(Group model) => model;
 
     public override Task OnAppearingAsync() => RefreshAsync();

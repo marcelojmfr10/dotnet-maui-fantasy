@@ -2,11 +2,10 @@ using Fantasy.Mobile.Core.ViewModels.Auth;
 
 namespace Fantasy.Mobile.Pages.Auth;
 
-public partial class LoginPage : ContentPage
+public partial class LoginPage : AppPage
 {
-    public LoginPage(LoginViewModel viewModel)
+    public LoginPage(LoginViewModel viewModel) : base(viewModel)
     {
         InitializeComponent();
-        BindingContext = viewModel;
     }
 }

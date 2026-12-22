@@ -91,6 +91,20 @@ public class PagedListViewModelTests
     }
 
     [TestMethod]
+    public async Task EmptySearch_IsNotConfusedWithEmptyList()
+    {
+        _api.On(FirstPage, "[]").On(FirstPage + "&filter=z", "[]");
+        var list = new NumbersViewModel(_api.Client);
+        await list.RefreshAsync();
+        var emptyList = list.EmptyText;
+
+        list.Filter = "z";
+        await list.RefreshAsync();
+
+        Assert.AreNotEqual(emptyList, list.EmptyText);
+    }
+
+    [TestMethod]
     public async Task NewRefresh_DiscardsPreviousOne()
     {
         var first = new TaskCompletionSource<ApiResult<List<int>>>();

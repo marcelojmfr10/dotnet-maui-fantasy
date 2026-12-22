@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Fantasy.Mobile.Core.Api;
+using Fantasy.Mobile.Core.Resources;
 
 namespace Fantasy.Mobile.Core.ViewModels;
 
@@ -27,12 +28,18 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
     [ObservableProperty]
     private bool _isEmpty;
 
+    /// <summary>Texto de lista vacía: distinto si es por la búsqueda.</summary>
+    [ObservableProperty]
+    private string _emptyText = string.Empty;
+
     public ObservableCollection<TItem> Items { get; } = [];
 
     protected IApiClient Api { get; } = api;
 
     /// <summary>Ruta y parámetros fijos, sin paginación: <c>api/x/paginated?id=1</c>.</summary>
     protected abstract string Url { get; }
+
+    protected virtual string EmptyKey => "NoRecords";
 
     protected abstract TItem ToItem(TModel model);
 
@@ -127,6 +134,7 @@ public abstract partial class PagedListViewModel<TModel, TItem>(IApiClient api) 
 
         _nextPage = number + 1;
         _hasMore = page.Count == PageSize;
+        EmptyText = Localizer.Get(string.IsNullOrWhiteSpace(Filter) ? EmptyKey : "NoResults");
         IsEmpty = Items.Count == 0;
     }
 }

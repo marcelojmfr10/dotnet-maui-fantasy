@@ -124,9 +124,6 @@
   <data name="Groups" xml:space="preserve">
     <value>Grupos</value>
   </data>
-  <data name="Home" xml:space="preserve">
-    <value>Inicio</value>
-  </data>
   <data name="ImageLoadError" xml:space="preserve">
     <value>No se pudo cargar la imagen. Prueba con otra.</value>
   </data>
@@ -192,6 +189,9 @@
   </data>
   <data name="NoRecords" xml:space="preserve">
     <value>No hay registros para mostrar</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>No hay resultados para esta búsqueda.</value>
   </data>
   <data name="NotUserYet" xml:space="preserve">
     <value>¿No tienes cuenta? Regístrate</value>
@@ -264,9 +264,6 @@
   </data>
   <data name="ShareInvitation" xml:space="preserve">
     <value>Compartir invitación</value>
-  </data>
-  <data name="Subtitle" xml:space="preserve">
-    <value>Aplicación de pronósticos futboleros</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Apuestas futboleras</value>
