@@ -1,11 +1,12 @@
 using CommunityToolkit.Mvvm.Input;
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Core.ViewModels.Predictions;
 
-public sealed partial class PositionsViewModel(IApiClient api, INavigationService navigation)
+public sealed partial class PositionsViewModel(IApiClient api, IRealtimeService realtime, INavigationService navigation)
     : PagedListViewModel<Position, PositionItem>(api)
 {
     private int _groupId;
@@ -22,9 +23,15 @@ public sealed partial class PositionsViewModel(IApiClient api, INavigationServic
         }
     }
 
-    public override Task OnAppearingAsync() => Items.Count == 0 ? RefreshAsync() : Task.CompletedTask;
+    protected override IDisposable Listen() => realtime.Listen(_groupId, message =>
+    {
+        if (message.Kind is RealtimeKind.Match or RealtimeKind.Members or RealtimeKind.Reconnected)
+        {
+            _ = ReloadAsync();
+        }
+    });
 
-    protected override PositionItem ToItem(Position model)
+    protected override PositionItem ToItem(Position model, IReadOnlyList<PositionItem> previous)
     {
         // Con búsqueda no se conoce el puesto real. Los empatados comparten puesto.
         if (!string.IsNullOrWhiteSpace(Filter))
@@ -32,8 +39,8 @@ public sealed partial class PositionsViewModel(IApiClient api, INavigationServic
             return new PositionItem(model, null);
         }
 
-        var previous = Items.LastOrDefault();
-        return new PositionItem(model, previous?.Position.Points == model.Points ? previous.Place : Items.Count + 1);
+        var last = previous.LastOrDefault();
+        return new PositionItem(model, last?.Position.Points == model.Points ? last.Place : previous.Count + 1);
     }
 
     [RelayCommand]

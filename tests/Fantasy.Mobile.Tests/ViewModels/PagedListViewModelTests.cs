@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using System.Net;
 using System.Text.Json;
 using Fantasy.Mobile.Core.Api;
@@ -27,6 +28,23 @@ public class PagedListViewModelTests
 
         CollectionAssert.AreEqual(Enumerable.Range(1, 25).ToList(), list.Items);
         Assert.AreEqual(2, _api.Handler.Requests.Count);
+    }
+
+    [TestMethod]
+    public async Task Reappearing_ReloadsEverythingLoaded_WithoutClearing()
+    {
+        _api.On(FirstPage, Page(1, 20)).On(SecondPage, Page(21, 5));
+        var list = new NumbersViewModel(_api.Client);
+        await list.RefreshAsync();
+        await list.LoadMoreCommand.ExecuteAsync(null);
+        var wasCleared = false;
+        list.Items.CollectionChanged += (_, e) => wasCleared |= e.Action == NotifyCollectionChangedAction.Reset;
+        _api.On("GET api/x/paginated?id=1&page=1&recordsNumber=40", Page(1, 23));
+
+        await list.OnAppearingAsync();
+
+        Assert.AreEqual(23, list.Items.Count);
+        Assert.IsFalse(wasCleared);
     }
 
     [TestMethod]
@@ -126,7 +144,7 @@ public class PagedListViewModelTests
     {
         protected override string Url => "api/x/paginated?id=1";
 
-        protected override int ToItem(int model) => model;
+        protected override int ToItem(int model, IReadOnlyList<int> previous) => model;
     }
 
     private sealed class SequenceApi(params Task<ApiResult<List<int>>>[] responses) : IApiClient

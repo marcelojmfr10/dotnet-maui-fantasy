@@ -3,12 +3,13 @@ using CommunityToolkit.Mvvm.Input;
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Auth;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Resources;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Core.ViewModels.Groups;
 
-public sealed partial class GroupDetailsViewModel(IApiClient api, Session session, ApiSettings settings,
+public sealed partial class GroupDetailsViewModel(IApiClient api, IRealtimeService realtime, Session session, ApiSettings settings,
     INavigationService navigation, IShareService share) : ViewModelBase
 {
     private int _groupId;
@@ -36,6 +37,14 @@ public sealed partial class GroupDetailsViewModel(IApiClient api, Session sessio
             _groupId = (int)id;
         }
     }
+
+    protected override IDisposable Listen() => realtime.Listen(_groupId, message =>
+    {
+        if (message.Kind is RealtimeKind.Members or RealtimeKind.Reconnected)
+        {
+            _ = LoadAsync();
+        }
+    });
 
     // Se recarga siempre: al volver de editar o de miembros los datos pueden haber cambiado.
     public override Task OnAppearingAsync() => LoadAsync();

@@ -19,6 +19,7 @@ public class GroupViewModelTests
     private const string SaveUrl = "api/groups/full";
 
     private readonly FakeApi _api = new();
+    private readonly FakeRealtime _realtime = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeDialogs _dialogs = new();
     private readonly FakeShare _share = new();
@@ -191,7 +192,7 @@ public class GroupViewModelTests
         _api.On("GET api/userGroups/paginated?id=4&page=1&recordsNumber=20",
                 """[{"id":7,"userId":"u2","groupId":4,"isActive":false,"user":{"firstName":"Luis","lastName":"Paz"}}]""")
             .On("PUT api/userGroups/full", "{}", status);
-        var members = new GroupMembersViewModel(_api.Client);
+        var members = new GroupMembersViewModel(_api.Client, _realtime);
         members.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4 });
         await members.OnAppearingAsync();
 
@@ -208,7 +209,7 @@ public class GroupViewModelTests
     private async Task<GroupDetailsViewModel> OpenDetailsAsync(string group)
     {
         _api.On("GET api/groups/4", group);
-        var details = new GroupDetailsViewModel(_api.Client, _session, ApiSettings.Production, _navigation, _share);
+        var details = new GroupDetailsViewModel(_api.Client, _realtime, _session, ApiSettings.Production, _navigation, _share);
         details.Receive(new Dictionary<string, object> { [Routes.GroupId] = 4 });
         await details.OnAppearingAsync();
         return details;

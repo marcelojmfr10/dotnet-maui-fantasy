@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using Fantasy.Mobile.Core.Api;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Tests.ViewModels;
@@ -24,6 +25,35 @@ public sealed class FakeNavigation : INavigationService
     {
         Backs++;
         return Task.CompletedTask;
+    }
+}
+
+public sealed class FakeRealtime : IRealtimeService
+{
+    private readonly List<Listening> _listening = [];
+
+    public IEnumerable<int?> Groups => _listening.Select(x => x.GroupId);
+
+    public void Start()
+    {
+    }
+
+    public void Stop()
+    {
+    }
+
+    public IDisposable Listen(int? groupId, Action<RealtimeMessage> onMessage)
+    {
+        var listening = new Listening(_listening, groupId, onMessage);
+        _listening.Add(listening);
+        return listening;
+    }
+
+    public void Raise(RealtimeKind kind, int id = 0) => _listening.ToList().ForEach(x => x.OnMessage(new(kind, id)));
+
+    private sealed record Listening(List<Listening> All, int? GroupId, Action<RealtimeMessage> OnMessage) : IDisposable
+    {
+        public void Dispose() => All.Remove(this);
     }
 }
 

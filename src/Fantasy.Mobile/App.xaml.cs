@@ -1,4 +1,5 @@
 using Fantasy.Mobile.Core.Auth;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Resources;
 using Fantasy.Mobile.Core.Services;
 using Fantasy.Mobile.Pages;
@@ -9,13 +10,15 @@ public partial class App : Application
 {
     private readonly Session _session;
     private readonly IDialogService _dialogs;
+    private readonly IRealtimeService _realtime;
     private Window? _window;
 
-    public App(Session session, IDialogService dialogs)
+    public App(Session session, IDialogService dialogs, IRealtimeService realtime)
     {
         InitializeComponent();
         _session = session;
         _dialogs = dialogs;
+        _realtime = realtime;
         _session.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(ShowCurrentShell);
         _session.Expired += (_, _) => MainThread.BeginInvokeOnMainThread(async () =>
             await _dialogs.AlertAsync(Localizer.Get("Login"), Localizer.Get("SessionExpired")));
@@ -25,6 +28,12 @@ public partial class App : Application
     {
         // Android puede recrear la ventana con el proceso vivo: la sesión ya está cargada.
         _window = new Window(_session.IsAuthenticated ? new AppShell() : new LoadingPage());
+
+        // En segundo plano se desconecta, para no gastar batería ni datos.
+        _realtime.Start();
+        _window.Resumed += (_, _) => _realtime.Start();
+        _window.Stopped += (_, _) => _realtime.Stop();
+
         if (!_session.IsAuthenticated)
         {
             _ = RestoreSessionAsync();

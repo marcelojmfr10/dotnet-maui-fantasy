@@ -1,13 +1,14 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Fantasy.Mobile.Core.Api;
 using Fantasy.Mobile.Core.Models;
+using Fantasy.Mobile.Core.Realtime;
 using Fantasy.Mobile.Core.Resources;
 using Fantasy.Mobile.Core.Services;
 
 namespace Fantasy.Mobile.Core.ViewModels.Predictions;
 
 /// <summary>Pronósticos de una persona en los partidos con resultado.</summary>
-public sealed partial class BalanceViewModel(IApiClient api) : PagedListViewModel<Prediction, BalanceItem>(api)
+public sealed partial class BalanceViewModel(IApiClient api, IRealtimeService realtime) : PagedListViewModel<Prediction, BalanceItem>(api)
 {
     private int _groupId;
 
@@ -26,9 +27,15 @@ public sealed partial class BalanceViewModel(IApiClient api) : PagedListViewMode
         }
     }
 
-    public override Task OnAppearingAsync() => RefreshAsync();
+    protected override IDisposable Listen() => realtime.Listen(_groupId, message =>
+    {
+        if (message.Kind is RealtimeKind.Match or RealtimeKind.Reconnected)
+        {
+            _ = ReloadAsync();
+        }
+    });
 
-    protected override BalanceItem ToItem(Prediction model) => new(model);
+    protected override BalanceItem ToItem(Prediction model, IReadOnlyList<BalanceItem> previous) => new(model);
 }
 
 public sealed class BalanceItem(Prediction prediction)

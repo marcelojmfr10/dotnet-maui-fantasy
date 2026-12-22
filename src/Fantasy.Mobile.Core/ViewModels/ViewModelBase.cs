@@ -12,6 +12,27 @@ public abstract partial class ViewModelBase : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasError))]
     private string? _errorMessage;
 
+    private IDisposable? _listening;
+
+    /// <summary>Lo llama la página al mostrarse: activa el tiempo real y avisa al ViewModel.</summary>
+    public Task AppearAsync()
+    {
+        _listening?.Dispose();
+        _listening = Listen();
+        return OnAppearingAsync();
+    }
+
+    /// <summary>Lo llama la página al ocultarse.</summary>
+    public void Disappear()
+    {
+        _listening?.Dispose();
+        _listening = null;
+        OnDisappearing();
+    }
+
+    /// <summary>Suscripción a tiempo real mientras la página se ve. Lo perdido al estar oculta se recupera al volver a mostrarse.</summary>
+    protected virtual IDisposable? Listen() => null;
+
     /// <summary>La página recibió parámetros de navegación.</summary>
     public virtual void Receive(IDictionary<string, object> parameters)
     {
