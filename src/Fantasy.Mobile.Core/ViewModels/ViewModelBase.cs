@@ -20,6 +20,11 @@ public abstract partial class ViewModelBase : ObservableObject
     /// <summary>La página se muestra; también al volver de otra o de otra app.</summary>
     public virtual Task OnAppearingAsync() => Task.CompletedTask;
 
+    /// <summary>La página deja de verse: detener temporizadores.</summary>
+    public virtual void OnDisappearing()
+    {
+    }
+
     public bool IsNotBusy => !IsBusy;
 
     public bool HasError => ErrorMessage is not null;

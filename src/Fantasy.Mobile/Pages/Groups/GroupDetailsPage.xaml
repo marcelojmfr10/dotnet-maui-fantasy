@@ -29,7 +29,9 @@
                     <Label Grid.Row="3" Grid.Column="1" Text="{Binding Group.Code}" Style="{StaticResource ItemTitle}" />
                 </Grid>
                 <Label Text="{Binding Group.Remarks}" />
-                <Button Text="{l:Translate ShareInvitation}" Command="{Binding ShareCommand}" IsVisible="{Binding CanShare}" />
+                <Button Text="{l:Translate Predictions}" Command="{Binding PredictionsCommand}" />
+                <Button Text="{l:Translate Positions}" Command="{Binding PositionsCommand}" />
+                <Button Text="{l:Translate ShareInvitation}" Command="{Binding ShareCommand}" IsVisible="{Binding CanShare}" Style="{StaticResource LinkButton}" />
                 <Button Text="{l:Translate Members}" Command="{Binding MembersCommand}" IsVisible="{Binding CanManageMembers}" Style="{StaticResource LinkButton}" />
                 <Button Text="{l:Translate Edit}" Command="{Binding EditCommand}" IsVisible="{Binding CanManage}" Style="{StaticResource LinkButton}" />
             </VerticalStackLayout>

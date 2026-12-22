@@ -27,3 +27,6 @@ dotnet build src/Fantasy.Mobile -t:Run    # requiere un emulador abierto
 - Las páginas heredan de `AppPage`: pasa los parámetros a `ViewModelBase.Receive` y avisa con `OnAppearingAsync`. No repetirlo en el code-behind.
 - Listas: heredar de `PagedListViewModel` (páginas, búsqueda, texto de lista vacía).
 - Imágenes: `{StaticResource Image}` acepta URL o bytes y pone la imagen por defecto. Las fotos se eligen con `IPhotoPicker`, que corrige el giro y reduce el tamaño.
+- Bloqueo de partidos: siempre con `LockTimer` (10 minutos, igual que el API). Detenerlo en `OnDisappearing`.
+- La hora se lee de `TimeProvider`, no de `DateTime.Now`; en las pruebas se usa `FakeTimeProvider`.
+- Marcadores: control `Controls/MatchScoreView` y textos con `Score`.

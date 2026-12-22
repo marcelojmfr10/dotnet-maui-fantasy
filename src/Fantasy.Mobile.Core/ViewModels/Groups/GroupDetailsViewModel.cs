@@ -64,6 +64,12 @@ public sealed partial class GroupDetailsViewModel(IApiClient api, Session sessio
     [RelayCommand]
     private Task MembersAsync() => GoToAsync(Routes.GroupMembers);
 
+    [RelayCommand]
+    private Task PredictionsAsync() => GoToAsync(Routes.Predictions);
+
+    [RelayCommand]
+    private Task PositionsAsync() => GoToAsync(Routes.Positions);
+
     private Task GoToAsync(string route) =>
         navigation.GoToAsync(route, new Dictionary<string, object> { [Routes.GroupId] = _groupId });
 }
